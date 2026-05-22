@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>民泊初回ヒアリングシート｜中尾幸樹行政書士事務所</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap');
+
+:root {
+  --ink:       #1a1410;
+  --ink-mid:   #4a3f35;
+  --ink-light: #8a7a6e;
+  --paper:     #faf8f4;
+  --paper-warm:#f3efe8;
+  --rule:      #d8d0c4;
+  --accent:    #8b3a1a;
+  --accent-lt: #c4724a;
+  --flag-red:  #c0392b;
+  --flag-yel:  #d4870e;
+  --flag-grn:  #2e7d4f;
+  --flag-red-bg:#fdf2f1;
+  --flag-yel-bg:#fefae8;
+  --flag-grn-bg:#f0f7f3;
+  --shadow:    rgba(26,20,16,0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ─── HEADER ─── */
+.page-header {
+  background: var(--ink);
+  color: #fff;
+  padding: 22px 32px 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 3px solid var(--accent);
+}
+.header-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+.header-sub {
+  font-size: 10px;
+  color: #b0a898;
+  letter-spacing: .12em;
+  margin-top: 2px;
+}
+.header-meta {
+  text-align: right;
+  font-size: 11px;
+  color: #b0a898;
+}
+.header-meta input[type="text"] {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #555;
+  color: #eee;
+  font-size: 11px;
+  font-family: 'Noto Sans JP', sans-serif;
+  width: 130px;
+  outline: none;
+  padding: 1px 3px;
+}
+
+/* ─── PROGRESS BAR ─── */
+.progress-wrap {
+  background: var(--paper-warm);
+  border-bottom: 1px solid var(--rule);
+  padding: 10px 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+.progress-label { font-size: 11px; color: var(--ink-light); white-space: nowrap; }
+.progress-bar-outer {
+  flex: 1;
+  height: 5px;
+  background: var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress-bar-inner {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+  transition: width .4s ease;
+}
+.progress-pct { font-size: 11px; color: var(--accent); font-weight: 700; white-space: nowrap; }
+
+/* ─── LAYOUT ─── */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px 32px 60px;
+}
+
+/* ─── SECTION ─── */
+.section {
+  margin-bottom: 28px;
+}
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--ink);
+}
+.section-num {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 11px;
+  background: var(--ink);
+  color: #fff;
+  padding: 2px 8px;
+  letter-spacing: .1em;
+}
+.section-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: .04em;
+}
+.section-note {
+  font-size: 10px;
+  color: var(--ink-light);
+  margin-left: auto;
+}
+
+/* ─── QUESTION BLOCK ─── */
+.q-block {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--rule);
+  padding: 14px 16px 12px;
+  margin-bottom: 10px;
+  transition: border-left-color .25s, opacity .3s;
+  position: relative;
+}
+.q-block.active   { border-left-color: var(--accent); }
+.q-block.hidden   { display: none; }
+.q-block.answered { border-left-color: var(--flag-grn); background: var(--flag-grn-bg); }
+.q-block.flagged  { border-left-color: var(--flag-red); background: var(--flag-red-bg); }
+.q-block.caution  { border-left-color: var(--flag-yel); background: var(--flag-yel-bg); }
+
+.q-num {
+  font-size: 9px;
+  color: var(--ink-light);
+  letter-spacing: .1em;
+  margin-bottom: 4px;
+}
+.q-text {
+  font-weight: 500;
+  font-size: 13px;
+  margin-bottom: 10px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.q-hint {
+  font-size: 10px;
+  color: var(--ink-light);
+  background: var(--paper-warm);
+  border-left: 2px solid var(--rule);
+  padding: 4px 8px;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+/* ─── OPTIONS ─── */
+.opts { display: flex; flex-wrap: wrap; gap: 7px; }
+.opt-btn {
+  appearance: none;
+  border: 1.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 12px;
+  padding: 6px 14px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all .15s;
+  line-height: 1.4;
+}
+.opt-btn:hover { border-color: var(--accent-lt); color: var(--accent); background: #fff; }
+.opt-btn.selected { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+/* ─── TEXT / TEXTAREA ─── */
+.q-input {
+  width: 100%;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 12px;
+  padding: 6px 9px;
+  outline: none;
+  color: var(--ink);
+  border-radius: 2px;
+  transition: border-color .15s;
+}
+.q-input:focus { border-color: var(--accent-lt); }
+textarea.q-input { resize: vertical; min-height: 56px; }
+
+/* ─── FLAGS / ALERT ─── */
+.alert-inline {
+  margin-top: 8px;
+  padding: 7px 10px;
+  font-size: 11px;
+  line-height: 1.6;
+  border-radius: 2px;
+  display: none;
+}
+.alert-inline.visible { display: block; }
+.alert-red  { background: var(--flag-red-bg);  border-left: 3px solid var(--flag-red);  color: #7b1a10; }
+.alert-yel  { background: var(--flag-yel-bg);  border-left: 3px solid var(--flag-yel);  color: #7a4a05; }
+.alert-grn  { background: var(--flag-grn-bg);  border-left: 3px solid var(--flag-grn);  color: #1c5230; }
+
+/* ─── SUMMARY PANEL ─── */
+#summary-panel {
+  display: none;
+  margin-top: 32px;
+  border: 1.5px solid var(--ink);
+  background: #fff;
+}
+#summary-panel.visible { display: block; }
+.sum-head {
+  background: var(--ink);
+  color: #fff;
+  padding: 12px 18px;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .05em;
+}
+.sum-body { padding: 18px; }
+.sum-section { margin-bottom: 18px; }
+.sum-section-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: var(--ink-light);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+.sum-row {
+  display: flex;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px dotted var(--rule);
+  font-size: 12px;
+  align-items: flex-start;
+}
+.sum-row:last-child { border-bottom: none; }
+.sum-key { color: var(--ink-light); min-width: 160px; flex-shrink: 0; }
+.sum-val { font-weight: 500; color: var(--ink); flex: 1; }
+.flag-badge {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 1px;
+  letter-spacing: .06em;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.badge-red { background: var(--flag-red); color: #fff; }
+.badge-yel { background: var(--flag-yel); color: #fff; }
+.badge-grn { background: var(--flag-grn); color: #fff; }
+
+.issues-list { list-style: none; }
+.issues-list li {
+  padding: 6px 10px;
+  margin-bottom: 5px;
+  font-size: 11.5px;
+  border-radius: 2px;
+  line-height: 1.55;
+}
+.issue-red { background: var(--flag-red-bg); border-left: 3px solid var(--flag-red); color: #7b1a10; }
+.issue-yel { background: var(--flag-yel-bg); border-left: 3px solid var(--flag-yel); color: #7a4a05; }
+.issue-grn { background: var(--flag-grn-bg); border-left: 3px solid var(--flag-grn); color: #1c5230; }
+
+/* ─── BUTTONS ─── */
+.btn-generate {
+  appearance: none;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 13px;
+  padding: 11px 28px;
+  cursor: pointer;
+  letter-spacing: .08em;
+  transition: background .15s;
+  border-radius: 2px;
+}
+.btn-generate:hover { background: var(--accent-lt); }
+.btn-print {
+  appearance: none;
+  background: transparent;
+  color: var(--ink-mid);
+  border: 1.5px solid var(--rule);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 12px;
+  padding: 10px 22px;
+  cursor: pointer;
+  border-radius: 2px;
+  margin-left: 8px;
+  transition: border-color .15s;
+}
+.btn-print:hover { border-color: var(--ink-mid); }
+.btn-reset {
+  appearance: none;
+  background: transparent;
+  color: var(--ink-light);
+  border: 1px solid var(--rule);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 11px;
+  padding: 8px 16px;
+  cursor: pointer;
+  border-radius: 2px;
+  margin-left: 8px;
+  transition: border-color .15s;
+}
+.btn-reset:hover { border-color: var(--ink-light); color: var(--ink); }
+.action-row { display: flex; align-items: center; margin-top: 22px; flex-wrap: wrap; gap: 4px; }
+
+/* ─── PRINT ─── */
+@media print {
+  .progress-wrap, .action-row { display: none !important; }
+  #sec1, #sec2, #sec3, #sec4, #sec5, #sec6, #sec7 { display: none !important; }
+  #summary-panel { display: block !important; page-break-before: avoid; }
+  body { background: #fff; font-size: 12px; }
+  .container { padding: 0 16px 20px; }
+  .page-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 14px 20px; }
+  .sum-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .issue-red, .issue-yel, .issue-grn { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #summary-panel { border: none; }
+}
+
+/* ─── MISC ─── */
+.divider { height: 1px; background: var(--rule); margin: 24px 0; }
+.memo-area {
+  width: 100%;
+  border: 1px dashed var(--rule);
+  background: var(--paper-warm);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 12px;
+  padding: 8px 10px;
+  color: var(--ink);
+  border-radius: 2px;
+  resize: vertical;
+  min-height: 70px;
+  margin-top: 8px;
+  outline: none;
+}
+.inline-label {
+  font-size: 11px;
+  color: var(--ink-light);
+  margin-bottom: 4px;
+  display: block;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="page-header">
+  <div>
+    <div class="header-title">民泊初回ヒアリングシート</div>
+    <div class="header-sub">住宅宿泊事業（民泊）届出　初回面談用　— 行政書士中尾幸樹事務所</div>
+  </div>
+  <div class="header-meta">
+    面談日：<input type="text" id="meta-date" placeholder="　　年　月　日"><br>
+    担当者：<input type="text" id="meta-staff" placeholder="中尾"><br>
+    相談者：<input type="text" id="meta-client" placeholder="氏名">
+  </div>
+</header>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <span class="progress-label">回答進捗</span>
+  <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar" style="width:0%"></div></div>
+  <span class="progress-pct" id="progress-pct">0%</span>
+</div>
+
+<div class="container">
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 1: 申請者基本情報
+═══════════════════════════════════════════════════════════ -->
+<div class="section" id="sec1">
+  <div class="section-head">
+    <span class="section-num">SECTION 01</span>
+    <span class="section-title">申請者・事業主</span>
+  </div>
+
+  <!-- Q1: 個人 / 法人 -->
+  <div class="q-block active" id="q1">
+    <div class="q-num">Q-01</div>
+    <div class="q-text">事業主は個人ですか、それとも法人（会社）ですか？</div>
+    <div class="opts">
+      <button class="opt-btn" data-q="q1" data-val="kojin" onclick="answer('q1','kojin',this)">個人</button>
+      <button class="opt-btn" data-q="q1" data-val="hojin" onclick="answer('q1','hojin',this)">法人・会社</button>
+    </div>
+    <div class="alert-inline alert-yel" id="q1-flag-hojin">
+      法人の場合、役員全員分の追加書類が必要です。役員の人数をのちほど確認してください。
+    </div>
+  </div>
+
+  <!-- Q2: 代表者の国籍（外国籍確認） -->
+  <div class="q-block hidden" id="q2">
+    <div class="q-num">Q-02</div>
+    <div class="q-text">申請者（個人の場合はご本人、法人の場合は代表者）は日本国籍ですか？</div>
+    <div class="opts">
+      <button class="opt-btn" data-q="q2" data-val="jp" onclick="answer('q2','jp',this)">日本国籍</button>
+      <button class="opt-btn" data-q="q2" data-val="foreign" onclick="answer('q2','foreign',this)">外国籍</button>
+    </div>
+    <div class="alert-inline alert-yel" id="q2-flag-foreign">
+      外国籍の場合、身分証明書の代替書類（外国政府等発行の証明書）が必要です。取得に時間がかかる場合があります。
+    </div>
+  </div>
+
+  <!-- Q3: 法人の場合 → 役員数 -->
+  <div class="q-block hidden" id="q3">
+    <div class="q-num">Q-03</div>
+    <div class="q-text">会社の役員は何名いますか？（登記事項証明書に記載の人数）</div>
+    <div class="q-hint">全員分の身分証明（破産非該当証明）が必要になります。人数が多いほど手配に時間がかかります。</div>
+    <div class="opts">
+      <button class="opt-btn" data-q="q3" data-val="1" onclick="answer('q3','1',this)">1名</button>
+      <button class="opt-btn" data-q="q3" data-val="2" onclick="answer('q3','2',this)">2名</button>
+      <button class="opt-btn" data-q="q3" data-val="3" onclick="answer('q3','3',this)">3名</button>
+      <button class="opt-btn" data-q="q3" data-val="4plus" onclick="answer('q3','4plus',this)">4名以上</button>
+    </div>
+    <div class="alert-inline alert-yel" id="q3-flag-many">
+      役員が多いほど書類収集期間が延びます。全員の本籍地市区町村の窓口対応が必要なため、早めの手配をご案内ください。
+    </div>
+  </div>
+
+  <!-- Q4: 法人の場合 → 定款との照合 -->
+  <div class="q-block hidden" id="q4">
+    <div class="q-num">Q-04</div>
+    <div class="q-text">定款（または寄附行為）は手元にありますか？</div>
+    <div class="q-hint">登記事項証明書と「商号・事業目的・役員数・任期・所在地」が一致している必要があります。</div>
+    <div class="opts">
+      <button class="opt-btn" data-q="q4" data-val="yes" onclick="answer('q4','yes',this)">手元にある</button>
+      <button class="opt-btn" data-q="q4" data-val="no" onclick="answer('q4','no',this)">手元にない / 不明</button>
+    </div>
+    <div class="alert-inline alert-yel" id="q4-flag-no">
+      定款が必要です。公証役場や設立時の書類を確認していただく必要があります。内容の照合は事務所で行います。
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 2: 物件・所在地
+═══════════════════════════════════════════════════════════ -->
+<div class="section" id="sec2">
+  <div class="section-head">
+    <span class="section-num">SECTION 02</span>
+    <span class="section-title">物件・所在地</span>
+  </div>
+
+  <!-- Q5: 物件住所入力 + 市区町村選択 -->
+  <div class="q-block active" id="q5">
+    <div class="q-num">Q-05</div>
+    <div class="q-text">民泊を行う物件の住所と市区町村を教えてください。</div>
+
+    <div style="margin-bottom:12px;">
+      <span class="inline-label">住所（番地まで）</span>
+      <input type="text" class="q-input" id="addr-input"
+        placeholder="例：神奈川県鎌倉市山ノ内100番地"
+        style="width:100%;">
+    </div>
+
+    <div class="opts">
+      <button class="opt-btn" data-q="q5" data-val="kamakura" onclick="answer('q5','kamakura',this)">鎌倉市</button>
+      <button class="opt-btn" data-q="q5" data-val="zushi"    onclick="answer('q5','zushi',this)">逗子市</button>
+      <button class="opt-btn" data-q="q5" data-val="hayama"   onclick="answer('q5','hayama',this)">葉山町</button>
+      <button class="opt-btn" data-q="q5" data-val="yokosuka" onclick="answer('q5','yokosuka',this)">横須賀市</button>
+      <button class="opt-btn" data-q="q5" data-val="miura"    onclick="answer('q5','miura',this)">三浦市</button>
+      <button class="opt-btn" data-q="q5" data-val="other"    onclick="answer('q5','other',this)">その他（神奈川県内）</button>
+    </div>
+
+    <div class="alert-inline alert-yel" id="q5-flag-kamakura">
+      【鎌倉保健所管轄】届出先は神奈川県知事。周辺住民への周知＋自治会長等への事前連絡が必須（上乗せ条例）。
+    </div>
+    <div class="alert-inline alert-yel" id="q5-flag-yokosuka">
+      【横須賀市】保健所設置市のため届出先は横須賀市長。安全措置チェックリストと周辺住民周知報告書は提出不要（保管義務あり）。
+    </div>
+    <div class="alert-inline alert-yel" id="q5-flag-miura">
+      【三浦保健所管轄】届出先は神奈川県知事。周辺住民への周知報告書の提出が必要。
+    </div>
+  </div>
+
+  <!-- Q6: 用途地域 -->
+  <div class="q-block hidden" id="q6">
+    <div class="q-num">Q-06</div>
+    <div class="q-text">物件の用途地域をご存じですか？</div>
+    <div class="q-hint">不明な場合は「不明」で構いません。市区町村の都市計画図で確認できます。</div>
+    <div class="opts">
+      <button class="opt-btn" data-q="q6" data-val="jusen" onclick="answer('q6','jusen',this)">住居専用地域（1〜2種低層・中高層）</button>
+      <button class="opt-btn" data-q="q6" data-val="jukyo" onclick="answer('q6','jukyo',this)">住居地域・準住居・近隣商業以上</button>
+      <button class="opt-btn" data-q="q6" data-val="chosei" onclick="answer('q6','chosei',this)">市街化調整区域・無指定</button>
+      <button class="opt-btn" data-q="q6" data-val="unknown" onclick="answer('q6','unknown',this)">不明</button>
+    </div>
+    <div class="alert-inline alert-yel" id="q6-flag-chosei">
+      市街化調整区域では建物用途の確認が必要です。住宅として適法に認められているか、事前確認が必要になります。
+    </div>
+  </div>
+
+  <!-- Q7: 建物種別 -->
+  <div class="q-block hidden" id="q7">
+    <div class="q-num">Q-07</div>
+    <div class="q-text">物件の建物種別を教えてください。</div>
+    <div class="opts">
+      <button class="opt-btn" data-q="q7" data-val="kodate" onclick="answer('q7','kodate',this)">戸建て</button>
+      <button class="opt-btn" data-q="q7" data-val="mansion" onclick="answer('q7','mansion',this)">マンション・アパート（区分所有）</button>
+      <button class="opt-btn" data-q="q7" data-val="apt-whole" onclick="answer('q7','apt-whole',this)">アパート一棟（全室）</button>
+    </div>
+    <div class="alert-inline alert-yel" id="q7-flag-mansion">
+      区分所有建物の場合、管理規約の確認が必要です。規約の内容によっては追加書類（様式C）の取得が必要になります。
+    </div>
+  </div>
+
+  <!-- Q8: マンションの場合 → 管理規約 -->
+  <div class="q-block hidden" id="q8">
+    <div class="q-num">Q-08</div>
+    <div class="q-text">マンションの管理規約に「民泊（住宅宿泊事業）を認める」旨の記載がありますか？</div>
+    <div class="q-hint">管理組合や管理会社に確認が必要です。規約のコピーをご用意いただけると確認が早まります。</div>
+    <div class="opts">
+      <button class="opt-btn" data-q="q8" data-val="yes" onclick="answer('q8','yes',this)">認める旨の記載がある</button>
+      <button class="opt-btn" data-q="q8" data-val="no" onclick="answer('q8','no',this)">記載がない / 禁止されていない</button>
+      <button class="opt-btn" data-q="q8" data-val="banned" onclick="answer('q8','banned',this)">民泊禁止と明記されている</button>
+      <button class="opt-btn" data-q="q8" data-val="unknown" onclick="answer('q8','unknown',this)">未確認</button>
+    </div>
+    <div class="alert-inline alert-red" id="q8-flag-banned">
+      管理規約で民泊が禁止されている場合、届出は事実上できません。届出前に管理組合への確認・規約変更の検討が必要になります。今回の対応は困難です。
+    </div>
+    <div class="alert-inline alert-yel" id="q8-flag-no">
+      禁止の記載がない場合、管理組合に「禁止する意思がない」ことを確認し、様式C（誓約書）に署名していただく書類が必要です。
+    </div>
+    <div class="alert-inline alert-yel" id="q8-flag-unknown">
+      面談後、早急に管理規約・管理組合への確認をお願いします。内容によって必要書類・対応可否が変わります。
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 3: 物件の権利関係
+═══════════════════════════════════════════════════════════ -->
+<div class="section" id="sec3">
+  <div class="section-head">
+    <span class="section-num">SECTION 03</span>
+    <span class="section-title">物件の権利関係</span>
+    <span class="section-note">費用・追加書類に直結する重要事項</span>
+  </div>
+
+  <!-- Q9: 所有形態 -->
+  <div class="q-block active" id="q9">
+    <div class="q-num">Q-09</div>
+    <div class="q-text">その物件はどのような形で利用されていますか？</div>
+    <div class="opts">
+      <button class="opt-btn" data-q="q9" data-val="own" onclick="answer('q9','own',this)">自己所有（持ち家）</button>
+      <button class="opt-btn" data-q="q9" data-val="rent" onclick="answer('q9','rent',this)">賃貸（借りている）</button>
+      <button class="opt-btn" data-q="q9" data-val="sublease" onclick="answer('q9','sublease',this)">転貸・サブリース</button>
+    </div>
+    <div class="alert-inline alert-yel" id="q9-flag-rent">
+      賃貸物件での民泊には、賃貸人（大家さん）から「民泊転貸の承諾書」が必要です。大家さんの同意が取れない場合、届出はできません。
+    </div>
+    <div class="alert-inline alert-yel" id="q9-flag-sublease">
+      転貸の場合、元の賃貸人・転貸人の双方から承諾書が必要です。それぞれの同意が必要です。
+    </div>
+  </div>
+
+  <!-- Q10: 持ち家の場合 → 登記名義 -->
+  <div class="q-block hidden" id="q10">
+    <div class="q-num">Q-10</div>
+    <div class="q-text">建物の登記（登記事項証明書）の名義は、届出をされる方（申請者）ご本人ですか？</div>
+    <div class="q-hint">建物の登記事項証明書で確認できます。表題部の「所有者」欄をご覧ください。</div>
+    <div class="opts">
+      <button class="opt-btn" data-q="q10" data-val="self" onclick="answer('q10','self',this)">本人名義</button>
+      <button class="opt-btn" data-q="q10" data-val="deceased" onclick="answer('q10','deceased',this)">亡くなった方（被相続人）の名義</button>
+      <button class="opt-btn" data-q="q10" data-val="family" onclick="answer('q10','family',this)">配偶者・親族など家族名義</button>
+      <button class="opt-btn" data-q="q10" data-val="other" onclick="answer('q10','other',this)">その他（第三者名義）</button>
+    </div>
+    <div class="alert-inline alert-red" id="q10-flag-deceased">
+      被相続人名義のまま届出はできません。相続登記（名義変更）を先に完了する必要があります。別途、司法書士費用が発生します。相続関係の確認が必要です。
+    </div>
+    <div class="alert-inline alert-red" id="q10-flag-family">
+      家族名義の場合、名義人から使用承諾を得る書面が別途必要になります。または名義変更（所有権移転登記）も選択肢になります。
+    </div>
+    <div class="alert-inline alert-yel" id="q10-flag-other">
+      第三者名義の場合、権利関係の整理が必要です。内容によっては届出が困難になる可能性があります。詳細をヒアリングしてください。
+    </div>
+  </div>
+
+  <!-- Q11: 賃貸の場合 → 大家の事前承諾 -->
+  <div class="q-block hidden" id="q11">
+    <div class="q-num">Q-11</div>
+    <div class="q-text">大家さん（賃貸人）に民泊を行う旨はすでにお話されましたか？</div>
+    <div class="opts">
+      <button class="opt-btn" data-q="q11" data-val="agreed" onclick="answer('q11','agreed',this)">了解をもらっている</button>
+      <button class="opt-btn" data-q="q11" data-val="not-yet" onclick="answer('q11','not-yet',this)">まだ話していない</button>
+      <button class="opt-btn" data-q="q11" data-val="refused" onclick="answer('q11','refused',this)">断られた</button>
+    </div>
+    <div class="alert-inline alert-red" id="q11-flag-refused">
+      大家さんが承諾しない場合、届出は不可能です。今回の対応は困難です。
+    </div>
+    <div class="alert-inline alert-yel" id="q11-flag-not-yet">
+      まず大家さんへの承諾取得が最優先事項です。承諾が得られた段階でお手続きが進められます。
+    </div>
+  </div>
+
+  <!-- Q12: 賃貸借契約書の確認 -->
+  <div class="q-block hidden" id="q12">
+    <div class="q-num">Q-12</div>
+    <div class="q-text">賃貸借契約書に「転貸・民泊禁止」の条項はありますか？</div>
+    <div class="opts">
+      <button class="opt-btn" data-q="q12" data-val="no-ban" onclick="answer('q12','no-ban',this)">禁止条項はない</button>
+      <button class="opt-btn" data-q="q12" data-val="ban" onclick="answer('q12','ban',this)">禁止条項がある</button>
+      <button class="opt-btn" data-q="q12" data-val="unknown" onclick="answer('q12','unknown',this)">未確認</button>
+    </div>
+    <div class="alert-inline alert-yel" id="q12-flag-ban">
+      禁止条項がある場合でも、大家さんの個別承諾があれば対応できる場合があります。ただし承諾書の文面に注意が必要です。
+    </div>
+    <div class="alert-inline alert-yel" id="q12-flag-unknown">
+      契約書の確認をお願いします。「転貸」「民泊」「宿泊業」に関する条項をご確認ください。
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 4: 運営スタイル
+═══════════════════════════════════════════════════════════ -->
+<div class="section" id="sec4">
+  <div class="section-head">
+    <span class="section-num">SECTION 04</span>
+    <span class="section-title">運営スタイル</span>
+  </div>
+
+  <!-- Q13: 家主居住型 / 不在型 -->
+  <div class="q-block active" id="q13">
+    <div class="q-num">Q-13</div>
+    <div class="q-text">民泊営業中、あなた（または同居家族）は物件に居住しますか？</div>
+    <div class="q-hint">ゲスト滞在中に同じ建物または同じ敷地内に居住するかどうかです。</div>
+    <div class="opts">
+      <button class="opt-btn" data-q="q13" data-val="resident" onclick="answer('q13','resident',this)">居住する（家主居住型）</button>
+      <button class="opt-btn" data-q="q13" data-val="absent" onclick="answer('q13','absent',this)">居住しない（家主不在型）</button>
+    </div>
+    <div class="alert-inline alert-yel" id="q13-flag-absent">
+      家主不在型では、住宅宿泊管理業者への委託が法律上必須です（住宅宿泊事業法第11条）。管理業者の手配が必要になります。
+    </div>
+  </div>
+
+  <!-- Q14: 不在型 → 管理業者の有無 -->
+  <div class="q-block hidden" id="q14">
+    <div class="q-num">Q-14</div>
+    <div class="q-text">住宅宿泊管理業者はすでに決まっていますか？</div>
+    <div class="q-hint">登録を受けた管理業者（住宅宿泊管理業者）でなければ委託できません。</div>
+    <div class="opts">
+      <button class="opt-btn" data-q="q14" data-val="yes" onclick="answer('q14','yes',this)">すでに決まっている</button>
+      <button class="opt-btn" data-q="q14" data-val="no" onclick="answer('q14','no',this)">まだ決まっていない</button>
+    </div>
+    <div class="alert-inline alert-yel" id="q14-flag-no">
+      管理業者の選定・契約締結が先行します。契約書（法34条書面）が届出に必要です。管理業者選定にお時間がかかる場合があります。
+    </div>
+  </div>
+
+  <!-- Q15: 宿泊室の床面積 -->
+  <div class="q-block hidden" id="q15">
+    <div class="q-num">Q-15</div>
+    <div class="q-text">宿泊に使用する部屋の床面積の合計はおよそどのくらいですか？</div>
+    <div class="q-hint">消防設備の種別判定に影響します。概算で構いません。</div>
+    <div class="opts">
+      <button class="opt-btn" data-q="q15" data-val="under50" onclick="answer('q15','under50',this)">50㎡以下</button>
+      <button class="opt-btn" data-q="q15" data-val="over50" onclick="answer('q15','over50',this)">50㎡超</button>
+      <button class="opt-btn" data-q="q15" data-val="unknown" onclick="answer('q15','unknown',this)">不明</button>
+    </div>
+    <div class="alert-inline alert-yel" id="q15-flag-over50">
+      宿泊室50㎡超の場合、消防法上「旅館・ホテル等（5項イ）」相当となり、より厳格な消防設備が必要になります。費用が増加する場合があります。
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 5: 建物・消防設備
+═══════════════════════════════════════════════════════════ -->
+<div class="section" id="sec5">
+  <div class="section-head">
+    <span class="section-num">SECTION 05</span>
+    <span class="section-title">建物・消防設備</span>
+    <span class="section-note">費用見積に必要な情報</span>
+  </div>
+
+  <!-- Q16: 建物の延床面積 -->
+  <div class="q-block active" id="q16">
+    <div class="q-num">Q-16</div>
+    <div class="q-text">建物全体の延床面積はおよそどのくらいですか？</div>
+    <div class="q-hint">建築確認済証・検査済証・固定資産税の納税通知書等で確認できます。概算で構いません。</div>
+    <div class="opts">
+      <button class="opt-btn" data-q="q16" data-val="under150" onclick="answer('q16','under150',this)">150㎡未満</button>
+      <button class="opt-btn" data-q="q16" data-val="150to300" onclick="answer('q16','150to300',this)">150〜300㎡未満</button>
+      <button class="opt-btn" data-q="q16" data-val="300to500" onclick="answer('q16','300to500',this)">300〜500㎡未満</button>
+      <button class="opt-btn" data-q="q16" data-val="over500" onclick="answer('q16','over500',this)">500㎡以上</button>
+      <button class="opt-btn" data-q="q16" data-val="unknown" onclick="answer('q16','unknown',this)">不明</button>
+    </div>
+    <div class="alert-inline alert-red" id="q16-flag-over500">
+      延床500㎡以上では、有線式の本格的な自動火災報知設備（設置費用15万〜数十万円超）が必要になる場合があります。採算性の事前確認が必要です。
+    </div>
+  </div>
+
+  <!-- Q17: 階数・階段の本数 -->
+  <div class="q-block hidden" id="q17">
+    <div class="q-num">Q-17</div>
+    <div class="q-text">建物は何階建てですか？また、屋内階段は何本ありますか？</div>
+    <div class="q-hint">階段の本数は消防設備の種別に影響します。</div>
+    <div class="opts">
+      <button class="opt-btn" data-q="q17" data-val="2f" onclick="answer('q17','2f',this)">2階以下</button>
+      <button class="opt-btn" data-q="q17" data-val="3f-multi" onclick="answer('q17','3f-multi',this)">3階以上・階段2本以上</button>
+      <button class="opt-btn" data-q="q17" data-val="3f-one" onclick="answer('q17','3f-one',this)">3階以上・階段1本のみ</button>
+    </div>
+    <div class="alert-inline alert-yel" id="q17-flag-3f-one">
+      3階以上かつ階段1本の建物（特定一階段等防火対象物）は、消防設備の要件が特殊になります。管轄消防署との事前協議が必須です。
+    </div>
+  </div>
+
+  <!-- Q18: 消防設備の現況 -->
+  <div class="q-block hidden" id="q18">
+    <div class="q-num">Q-18</div>
+    <div class="q-text">現在、建物に設置されている消防設備を教えてください（複数選択）。</div>
+    <div class="q-hint">現状確認のためです。設備が不十分な場合は追加設置が必要になります。</div>
+    <div class="opts" style="flex-direction:column; gap:5px;">
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;">
+        <input type="checkbox" id="cb-jukeiki" name="shobo" value="jukeiki"> 住宅用火災警報器（住警器）</label>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;">
+        <input type="checkbox" id="cb-tokusho" name="shobo" value="tokusho"> 特定小規模施設用自火報（特小自火報）</label>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;">
+        <input type="checkbox" id="cb-jikaho" name="shobo" value="jikaho"> 有線式自動火災報知設備</label>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;">
+        <input type="checkbox" id="cb-shotoki" name="shobo" value="shotoki"> 消火器</label>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;">
+        <input type="checkbox" id="cb-yudoto" name="shobo" value="yudoto"> 誘導灯</label>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;">
+        <input type="checkbox" id="cb-none" name="shobo" value="none"> 何もない / 不明</label>
+    </div>
+    <div style="margin-top:10px;">
+      <button class="opt-btn" data-q="q18" data-val="confirmed" onclick="answer('q18','confirmed',this)">上記を確認した</button>
+    </div>
+  </div>
+
+  <!-- Q19: 建築関係書類の有無 -->
+  <div class="q-block hidden" id="q19">
+    <div class="q-num">Q-19</div>
+    <div class="q-text">建築関係の書類はお持ちですか？（複数選択可）</div>
+    <div class="q-hint">消防署への届出や図面作成に必要になります。ない場合も対応できますが、確認に時間がかかります。</div>
+    <div class="opts" style="flex-direction:column; gap:5px;">
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;">
+        <input type="checkbox" id="bk-heimen" name="bkdoc" value="heimen"> 平面図（間取り図）</label>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;">
+        <input type="checkbox" id="bk-rimen" name="bkdoc" value="rimen"> 立面図</label>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;">
+        <input type="checkbox" id="bk-kakunin" name="bkdoc" value="kakunin"> 建築確認済証</label>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;">
+        <input type="checkbox" id="bk-kensa" name="bkdoc" value="kensa"> 検査済証</label>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;">
+        <input type="checkbox" id="bk-none" name="bkdoc" value="none"> 何もない</label>
+    </div>
+    <div style="margin-top:10px;">
+      <button class="opt-btn" data-q="q19" data-val="confirmed" onclick="answer('q19','confirmed',this)">上記を確認した</button>
+    </div>
+    <div class="alert-inline alert-yel" id="q19-flag-none">
+      建築関係書類がない場合、延床面積・建築面積・最高高さを別途確認する必要があります（固定資産税の評価証明書等で代替可能な場合あり）。
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 6: 居住証明・開始時期
+═══════════════════════════════════════════════════════════ -->
+<div class="section" id="sec6">
+  <div class="section-head">
+    <span class="section-num">SECTION 06</span>
+    <span class="section-title">居住証明・開始時期</span>
+  </div>
+
+  <!-- Q20: 随時居住の証明 -->
+  <div class="q-block active" id="q20">
+    <div class="q-num">Q-20</div>
+    <div class="q-text">届出住宅を「自己の生活拠点としても随時利用している」ことを証明できますか？</div>
+    <div class="q-hint">日用品の購入レシート・公共交通機関の領収書等が証明書類になります。年1回以上利用していればOKです。</div>
+    <div class="opts">
+      <button class="opt-btn" data-q="q20" data-val="yes" onclick="answer('q20','yes',this)">できる（レシート等がある）</button>
+      <button class="opt-btn" data-q="q20" data-val="recruit" onclick="answer('q20','recruit',this)">入居者の募集をしている（空室）</button>
+      <button class="opt-btn" data-q="q20" data-val="no" onclick="answer('q20','no',this)">どちらも証明が難しい</button>
+    </div>
+    <div class="alert-inline alert-yel" id="q20-flag-recruit">
+      入居者募集中の場合、実際の募集広告（サイト掲載情報等）の写しが必要です。形式的な募集（不当に高い家賃設定など）は認められません。
+    </div>
+    <div class="alert-inline alert-red" id="q20-flag-no">
+      居住または入居者募集のいずれも証明できない場合、「住宅」として届出できない可能性があります。詳細をさらに確認してください。
+    </div>
+  </div>
+
+  <!-- Q21: 事業開始希望時期 -->
+  <div class="q-block hidden" id="q21">
+    <div class="q-num">Q-21</div>
+    <div class="q-text">民泊の開始を希望される時期はいつ頃ですか？</div>
+    <div class="q-hint">消防法令適合通知書の取得だけで最低1〜3ヶ月かかります。周知・届出期間も必要です。</div>
+    <div class="opts">
+      <button class="opt-btn" data-q="q21" data-val="1month" onclick="answer('q21','1month',this)">1ヶ月以内</button>
+      <button class="opt-btn" data-q="q21" data-val="3month" onclick="answer('q21','3month',this)">2〜3ヶ月以内</button>
+      <button class="opt-btn" data-q="q21" data-val="6month" onclick="answer('q21','6month',this)">3〜6ヶ月以内</button>
+      <button class="opt-btn" data-q="q21" data-val="flexible" onclick="answer('q21','flexible',this)">特に急いでいない</button>
+    </div>
+    <div class="alert-inline alert-yel" id="q21-flag-1month">
+      1ヶ月以内の開始は消防手続きの都合上、通常難しい状況です。スケジュールについて正確なご説明が必要です。
+    </div>
+  </div>
+
+  <!-- Q22: 周辺住民への周知 -->
+  <div class="q-block hidden" id="q22">
+    <div class="q-num">Q-22</div>
+    <div class="q-text">近隣住民の方（周辺の方）への事前のご説明・配布物に関してご意向はありますか？</div>
+    <div class="opts">
+      <button class="opt-btn" data-q="q22" data-val="office" onclick="answer('q22','office',this)">事務所に任せたい</button>
+      <button class="opt-btn" data-q="q22" data-val="self" onclick="answer('q22','self',this)">自分でやりたい（記録・報告は必要）</button>
+      <button class="opt-btn" data-q="q22" data-val="unknown" onclick="answer('q22','unknown',this)">まだわからない</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 7: その他・備考
+═══════════════════════════════════════════════════════════ -->
+<div class="section" id="sec7">
+  <div class="section-head">
+    <span class="section-num">SECTION 07</span>
+    <span class="section-title">その他・ヒアリングメモ</span>
+  </div>
+
+  <div class="q-block active" id="q23">
+    <div class="q-num">Q-23</div>
+    <div class="q-text">民泊に関連して、これまでに行政やコンサルタント等に相談されたことはありますか？</div>
+    <div class="opts">
+      <button class="opt-btn" data-q="q23" data-val="no" onclick="answer('q23','no',this)">今回が初めて</button>
+      <button class="opt-btn" data-q="q23" data-val="yes" onclick="answer('q23','yes',this)">他に相談したことがある</button>
+    </div>
+    <div class="alert-inline alert-yel" id="q23-flag-yes">
+      他への相談経緯を確認してください。誤った情報が入っている場合があります。
+    </div>
+  </div>
+
+  <div class="q-block active" id="q24">
+    <div class="q-num">MEMO</div>
+    <div class="q-text">面談メモ・追加ヒアリング事項</div>
+    <textarea class="memo-area" id="memo-main" placeholder="物件の状況、依頼者の要望、懸念事項など自由に記入してください…" rows="5"></textarea>
+  </div>
+</div>
+
+<!-- ─── ACTION BUTTONS ─── -->
+<div class="action-row">
+  <button class="btn-generate" onclick="generateSummary()">▸ ヒアリング結果サマリを生成</button>
+  <button class="btn-print" onclick="printSummary()">印刷 / PDF保存</button>
+  <button class="btn-reset" onclick="resetAll()">リセット</button>
+</div>
+
+<!-- ─── SUMMARY PANEL ─── -->
+<div id="summary-panel">
+  <div class="sum-head">📋 初回ヒアリング結果サマリ</div>
+  <div class="sum-body" id="summary-body"></div>
+</div>
+
+</div><!-- /container -->
+
+<script>
+// ══════════════════════════════
+// STATE
+// ══════════════════════════════
+const state = {};
+
+// 全質問IDと依存関係の定義
+const QUESTIONS = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','q11','q12','q13','q14','q15','q16','q17','q18','q19','q20','q21','q22','q23','q24'];
+const TOTAL_REQUIRED = QUESTIONS.length - 1; // q24はメモなのでカウント除外したいが含める
+
+// ラベルマッピング
+const LABELS = {
+  q1:  { kojin:'個人', hojin:'法人・会社' },
+  q2:  { jp:'日本国籍', foreign:'外国籍' },
+  q3:  { '1':'1名','2':'2名','3':'3名','4plus':'4名以上' },
+  q4:  { yes:'手元にある', no:'手元にない/不明' },
+  q5:  { kamakura:'鎌倉市', zushi:'逗子市', hayama:'葉山町', yokosuka:'横須賀市', miura:'三浦市', other:'その他（神奈川県内）' },
+  q6:  { jusen:'住居専用地域', jukyo:'住居・商業系地域', chosei:'市街化調整区域等', unknown:'不明' },
+  q7:  { kodate:'戸建て', mansion:'マンション/区分所有', 'apt-whole':'アパート一棟' },
+  q8:  { yes:'認める記載あり', no:'記載なし/禁止なし', banned:'民泊禁止と明記', unknown:'未確認' },
+  q9:  { own:'自己所有', rent:'賃貸', sublease:'転貸/サブリース' },
+  q10: { self:'本人名義', deceased:'被相続人名義', family:'家族名義', other:'第三者名義' },
+  q11: { agreed:'了解済み', 'not-yet':'未話し合い', refused:'断られた' },
+  q12: { 'no-ban':'禁止条項なし', ban:'禁止条項あり', unknown:'未確認' },
+  q13: { resident:'家主居住型', absent:'家主不在型' },
+  q14: { yes:'決まっている', no:'未決定' },
+  q15: { under50:'50㎡以下', over50:'50㎡超', unknown:'不明' },
+  q16: { under150:'150㎡未満', '150to300':'150〜300㎡未満', '300to500':'300〜500㎡未満', over500:'500㎡以上', unknown:'不明' },
+  q17: { '2f':'2階以下', '3f-multi':'3階以上・階段2本以上', '3f-one':'3階以上・階段1本' },
+  q18: { confirmed:'確認済み' },
+  q19: { confirmed:'確認済み' },
+  q20: { yes:'居住証明可能', recruit:'入居者募集中', no:'証明困難' },
+  q21: { '1month':'1ヶ月以内', '3month':'2〜3ヶ月', '6month':'3〜6ヶ月', flexible:'急いでいない' },
+  q22: { office:'事務所に一任', self:'自分で対応', unknown:'未定' },
+  q23: { no:'今回が初めて', yes:'他への相談歴あり' },
+};
+
+// ══════════════════════════════
+// ANSWER HANDLER
+// ══════════════════════════════
+function answer(qid, val, btn) {
+  state[qid] = val;
+
+  // ボタン選択表示
+  document.querySelectorAll(`[data-q="${qid}"]`).forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+
+  // ブロックを answered 状態に
+  const block = document.getElementById(qid);
+  block.classList.remove('flagged','caution','active');
+  block.classList.add('answered');
+
+  // フラグ表示
+  updateFlags(qid, val);
+
+  // 次の質問を表示
+  showNextQuestions();
+
+  // プログレス更新
+  updateProgress();
+}
+
+// ══════════════════════════════
+// FLAG DISPLAY
+// ══════════════════════════════
+function showFlag(id, show) {
+  const el = document.getElementById(id);
+  if (el) { el.classList.toggle('visible', show); }
+}
+
+function updateFlags(qid, val) {
+  // q1
+  if (qid === 'q1') { showFlag('q1-flag-hojin', val === 'hojin'); }
+  // q2
+  if (qid === 'q2') { showFlag('q2-flag-foreign', val === 'foreign'); }
+  // q3
+  if (qid === 'q3') { showFlag('q3-flag-many', val === '3' || val === '4plus'); }
+  // q4
+  if (qid === 'q4') { showFlag('q4-flag-no', val === 'no'); }
+  // q5
+  if (qid === 'q5') {
+    showFlag('q5-flag-kamakura', ['kamakura','zushi','hayama'].includes(val));
+    showFlag('q5-flag-yokosuka', val === 'yokosuka');
+    showFlag('q5-flag-miura', val === 'miura');
+  }
+  // q6
+  if (qid === 'q6') {
+    showFlag('q6-flag-chosei', val === 'chosei');
+  }
+  // q7
+  if (qid === 'q7') { showFlag('q7-flag-mansion', val === 'mansion'); }
+  // q8
+  if (qid === 'q8') {
+    showFlag('q8-flag-banned', val === 'banned');
+    showFlag('q8-flag-no', val === 'no');
+    showFlag('q8-flag-unknown', val === 'unknown');
+    // flaggedクラス
+    const block = document.getElementById('q8');
+    block.classList.toggle('flagged', val === 'banned');
+    block.classList.toggle('caution', val === 'no' || val === 'unknown');
+  }
+  // q9
+  if (qid === 'q9') {
+    showFlag('q9-flag-rent', val === 'rent');
+    showFlag('q9-flag-sublease', val === 'sublease');
+  }
+  // q10
+  if (qid === 'q10') {
+    showFlag('q10-flag-deceased', val === 'deceased');
+    showFlag('q10-flag-family', val === 'family');
+    showFlag('q10-flag-other', val === 'other');
+    const block = document.getElementById('q10');
+    block.classList.toggle('flagged', val === 'deceased');
+    block.classList.toggle('caution', val === 'family' || val === 'other');
+  }
+  // q11
+  if (qid === 'q11') {
+    showFlag('q11-flag-refused', val === 'refused');
+    showFlag('q11-flag-not-yet', val === 'not-yet');
+    const block = document.getElementById('q11');
+    block.classList.toggle('flagged', val === 'refused');
+    block.classList.toggle('caution', val === 'not-yet');
+  }
+  // q12
+  if (qid === 'q12') {
+    showFlag('q12-flag-ban', val === 'ban');
+    showFlag('q12-flag-unknown', val === 'unknown');
+  }
+  // q13
+  if (qid === 'q13') { showFlag('q13-flag-absent', val === 'absent'); }
+  // q14
+  if (qid === 'q14') { showFlag('q14-flag-no', val === 'no'); }
+  // q15
+  if (qid === 'q15') { showFlag('q15-flag-over50', val === 'over50'); }
+  // q16
+  if (qid === 'q16') { showFlag('q16-flag-over500', val === 'over500'); }
+  // q17
+  if (qid === 'q17') { showFlag('q17-flag-3f-one', val === '3f-one'); }
+  // q19
+  if (qid === 'q19') {
+    const noneChecked = document.getElementById('bk-none')?.checked;
+    showFlag('q19-flag-none', noneChecked);
+  }
+  // q20
+  if (qid === 'q20') {
+    showFlag('q20-flag-recruit', val === 'recruit');
+    showFlag('q20-flag-no', val === 'no');
+    const block = document.getElementById('q20');
+    block.classList.toggle('flagged', val === 'no');
+  }
+  // q21
+  if (qid === 'q21') { showFlag('q21-flag-1month', val === '1month'); }
+  // q23
+  if (qid === 'q23') { showFlag('q23-flag-yes', val === 'yes'); }
+}
+
+// ══════════════════════════════
+// SHOW/HIDE QUESTIONS
+// ══════════════════════════════
+function showNextQuestions() {
+  const s = state;
+
+  // Q2: 常に表示
+  setVisible('q2', s.q1 !== undefined);
+  // Q3: 法人のみ
+  setVisible('q3', s.q1 === 'hojin');
+  // Q4: 法人のみ
+  setVisible('q4', s.q1 === 'hojin' && s.q3 !== undefined);
+
+  // Q5: 常に表示（Q1回答後）
+  setVisible('q5', s.q1 !== undefined);
+  // Q6: Q5回答後
+  setVisible('q6', s.q5 !== undefined);
+  // Q7: Q6回答後
+  setVisible('q7', s.q6 !== undefined);
+  // Q8: マンションのみ
+  setVisible('q8', s.q7 === 'mansion' || s.q7 === 'apt-whole');
+
+  // Q9: Q7回答後
+  setVisible('q9', s.q7 !== undefined);
+  // Q10: 自己所有のみ
+  setVisible('q10', s.q9 === 'own');
+  // Q11: 賃貸のみ
+  setVisible('q11', s.q9 === 'rent');
+  // Q12: 賃貸のみ、Q11回答後
+  setVisible('q12', s.q9 === 'rent' && s.q11 !== undefined && s.q11 !== 'refused');
+
+  // Q13: Q9回答後（かつ阻止フラグがない場合）
+  const blocked =
+    (s.q8 === 'banned') ||
+    (s.q11 === 'refused') ||
+    (s.q10 === 'deceased');
+  setVisible('q13', s.q9 !== undefined && !blocked);
+  // Q14: 不在型のみ
+  setVisible('q14', s.q13 === 'absent');
+  // Q15: Q13回答後
+  setVisible('q15', s.q13 !== undefined);
+
+  // Q16: Q15回答後
+  setVisible('q16', s.q15 !== undefined);
+  // Q17: Q16回答後（5項イ相当の場合）
+  const is5i = s.q13 === 'absent' || s.q15 === 'over50';
+  setVisible('q17', s.q16 !== undefined && is5i);
+  // Q18: Q16回答後
+  setVisible('q18', s.q16 !== undefined);
+  // Q19: Q18回答後
+  setVisible('q19', s.q18 !== undefined);
+
+  // Q20: Q19回答後
+  setVisible('q20', s.q19 !== undefined);
+  // Q21: Q20回答後
+  setVisible('q21', s.q20 !== undefined);
+  // Q22: Q21回答後
+  setVisible('q22', s.q21 !== undefined);
+
+  // Q23/24: 常時表示
+  setVisible('q23', s.q1 !== undefined);
+  setVisible('q24', s.q1 !== undefined);
+}
+
+function setVisible(qid, visible) {
+  const el = document.getElementById(qid);
+  if (!el) return;
+  if (visible) {
+    el.classList.remove('hidden');
+  } else {
+    el.classList.add('hidden');
+  }
+}
+
+// ══════════════════════════════
+// PROGRESS
+// ══════════════════════════════
+function updateProgress() {
+  const visible = QUESTIONS.filter(q => !document.getElementById(q)?.classList.contains('hidden'));
+  const answered = visible.filter(q => state[q] !== undefined);
+  const pct = visible.length > 0 ? Math.round(answered.length / visible.length * 100) : 0;
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+// ══════════════════════════════
+// SUMMARY GENERATOR
+// ══════════════════════════════
+function generateSummary() {
+  const s = state;
+  const panel = document.getElementById('summary-panel');
+  const body  = document.getElementById('summary-body');
+  panel.classList.add('visible');
+
+  // ─── チェックボックス集計 ───
+  const shoboChecked = [...document.querySelectorAll('input[name="shobo"]:checked')].map(c => c.value);
+  const shoboLabels = {
+    jukeiki:'住宅用火災警報器（住警器）', tokusho:'特定小規模施設用自火報（特小自火報）',
+    jikaho:'有線式自動火災報知設備', shotoki:'消火器', yudoto:'誘導灯', none:'何もない / 不明'
+  };
+  const shoboText = shoboChecked.length
+    ? shoboChecked.map(v => shoboLabels[v] || v).join('、')
+    : '—（未選択）';
+
+  const bkChecked = [...document.querySelectorAll('input[name="bkdoc"]:checked')].map(c => c.value);
+  const bkLabels = {
+    heimen:'平面図（間取り図）', rimen:'立面図', kakunin:'建築確認済証', kensa:'検査済証', none:'何もない'
+  };
+  const bkText = bkChecked.length
+    ? bkChecked.map(v => bkLabels[v] || v).join('、')
+    : '—（未選択）';
+
+  const issues = [];
+
+  // ─── 全設問の回答一覧（条件によって表示する行を決定） ───
+  const addrVal = document.getElementById('addr-input')?.value?.trim() || '—（未入力）';
+  const memoVal = document.getElementById('memo-main')?.value?.trim() || '';
+
+  // セクションごとに行を組み立てる
+  const sections = [];
+
+  // SEC 01: 申請者
+  const rows1 = [];
+  rows1.push(['申請者区分',       fmt(s.q1,'q1')]);
+  rows1.push(['代表者国籍',       fmt(s.q2,'q2')]);
+  if (s.q1 === 'hojin' || s.q3 !== undefined) {
+    rows1.push(['役員数',         fmt(s.q3,'q3')]);
+    rows1.push(['定款の状況',     fmt(s.q4,'q4')]);
+  }
+  sections.push({ title:'申請者・事業主', rows: rows1 });
+
+  // SEC 02: 物件・所在地
+  const rows2 = [];
+  rows2.push(['物件住所',             addrVal]);
+  rows2.push(['市区町村',             fmt(s.q5,'q5')]);
+  rows2.push(['用途地域',             fmt(s.q6,'q6')]);
+  rows2.push(['建物種別',             fmt(s.q7,'q7')]);
+  if (s.q7 === 'mansion' || s.q7 === 'apt-whole' || s.q8 !== undefined) {
+    rows2.push(['マンション管理規約', fmt(s.q8,'q8')]);
+  }
+  sections.push({ title:'物件・所在地', rows: rows2 });
+
+  // SEC 03: 権利関係
+  const rows3 = [];
+  rows3.push(['権利形態',           fmt(s.q9,'q9')]);
+  if (s.q9 === 'own' || s.q10 !== undefined) {
+    rows3.push(['建物登記名義',     fmt(s.q10,'q10')]);
+  }
+  if (s.q9 === 'rent' || s.q9 === 'sublease' || s.q11 !== undefined) {
+    rows3.push(['大家承諾状況',     fmt(s.q11,'q11')]);
+    rows3.push(['契約書の禁止条項', fmt(s.q12,'q12')]);
+  }
+  sections.push({ title:'物件の権利関係', rows: rows3 });
+
+  // SEC 04: 運営スタイル
+  const rows4 = [];
+  rows4.push(['家主居住 / 不在',   fmt(s.q13,'q13')]);
+  if (s.q13 === 'absent' || s.q14 !== undefined) {
+    rows4.push(['住宅宿泊管理業者', fmt(s.q14,'q14')]);
+  }
+  rows4.push(['宿泊室面積（目安）', fmt(s.q15,'q15')]);
+  sections.push({ title:'運営スタイル', rows: rows4 });
+
+  // SEC 05: 建物・消防設備
+  const rows5 = [];
+  rows5.push(['建物延床面積',           fmt(s.q16,'q16')]);
+  if (!document.getElementById('q17')?.classList.contains('hidden') || s.q17 !== undefined) {
+    rows5.push(['階数・階段構成',       fmt(s.q17,'q17')]);
+  }
+  rows5.push(['現設置消防設備（複数可）', shoboText]);
+  rows5.push(['手元の建築書類（複数可）', bkText]);
+  sections.push({ title:'建物・消防設備', rows: rows5 });
+
+  // SEC 06: 居住証明・時期
+  const rows6 = [];
+  rows6.push(['居住証明',       fmt(s.q20,'q20')]);
+  rows6.push(['開始希望時期',   fmt(s.q21,'q21')]);
+  rows6.push(['近隣周知の方針', fmt(s.q22,'q22')]);
+  sections.push({ title:'居住証明・開始時期', rows: rows6 });
+
+  // SEC 07: その他
+  const rows7 = [];
+  rows7.push(['他への相談歴', fmt(s.q23,'q23')]);
+  sections.push({ title:'その他', rows: rows7 });
+
+  // ─── 問題点の抽出 ───
+
+  // 致命的（RED）
+  if (s.q8 === 'banned') issues.push({ cls:'issue-red', text:'⛔ マンション管理規約で民泊が禁止されています。規約変更が必要です。届出は現状不可。' });
+  if (s.q11 === 'refused') issues.push({ cls:'issue-red', text:'⛔ 大家さんが承諾を拒否しています。賃貸物件での届出は不可能です。' });
+  if (s.q10 === 'deceased') issues.push({ cls:'issue-red', text:'⛔ 建物が被相続人名義です。相続登記（司法書士費用別途）を先に完了する必要があります。' });
+  if (s.q20 === 'no') issues.push({ cls:'issue-red', text:'⛔ 居住証明が困難です。住宅宿泊事業の要件（住宅であること）を満たさない可能性があります。' });
+  if (s.q16 === 'over500') issues.push({ cls:'issue-red', text:'⛔ 延床500㎡以上のため有線式自動火災報知設備が必要になる場合があります。設置費用が高額（15万〜数十万円超）になる可能性があります。' });
+
+  // 注意（YELLOW）
+  if (s.q1 === 'hojin') issues.push({ cls:'issue-yel', text:'⚠ 法人申請のため、役員全員分（' + fmt(s.q3,'q3') + '）の身分証明書・破産非該当証明が必要です。本籍地市区町村窓口での取得が必要なため、早期対応を。' });
+  if (s.q2 === 'foreign') issues.push({ cls:'issue-yel', text:'⚠ 外国籍のため、本国政府等発行の証明書が必要です。取得に時間がかかる場合があります。' });
+  if (s.q4 === 'no') issues.push({ cls:'issue-yel', text:'⚠ 定款が手元にありません。設立時書類の確認が必要です。登記事項証明書との照合が必須です。' });
+  if (s.q6 === 'chosei') issues.push({ cls:'issue-yel', text:'⚠ 市街化調整区域等のため、建物用途の適法性確認が必要です。' });
+  if ((s.q7 === 'mansion' || s.q7 === 'apt-whole') && s.q8 === 'no') issues.push({ cls:'issue-yel', text:'⚠ 管理規約に民泊の明示的な許可なし。様式C（管理組合禁止意思なし誓約書）の取得が必要です。' });
+  if ((s.q7 === 'mansion' || s.q7 === 'apt-whole') && s.q8 === 'unknown') issues.push({ cls:'issue-yel', text:'⚠ 管理規約未確認。管理組合に早急に確認が必要です。規約内容によって対応が変わります。' });
+  if (s.q9 === 'rent') issues.push({ cls:'issue-yel', text:'⚠ 賃貸物件のため大家承諾書（書類No.11）が必要です。書式は事務所から提供します。' });
+  if (s.q9 === 'sublease') issues.push({ cls:'issue-yel', text:'⚠ 転貸のため賃貸人・転貸人双方からの承諾書（書類No.12）が必要です。' });
+  if (s.q10 === 'family') issues.push({ cls:'issue-yel', text:'⚠ 家族名義のため、名義人からの使用承諾書または所有権移転登記が必要です。' });
+  if (s.q10 === 'other') issues.push({ cls:'issue-yel', text:'⚠ 第三者名義のため、権利関係の整理が必要です。届出可否の確認が必要です。' });
+  if (s.q11 === 'not-yet') issues.push({ cls:'issue-yel', text:'⚠ 大家さんへの承諾申請がまだです。これが最優先事項です。承諾なしでは手続きを進められません。' });
+  if (s.q12 === 'ban') issues.push({ cls:'issue-yel', text:'⚠ 賃貸借契約書に転貸禁止条項があります。大家承諾書の文面に注意が必要です。' });
+  if (s.q13 === 'absent') issues.push({ cls:'issue-yel', text:'⚠ 家主不在型のため住宅宿泊管理業者への委託が法律上必須です（住宅宿泊事業法第11条）。管理業者との契約書（法34条書面）が届出書類になります。' });
+  if (s.q14 === 'no') issues.push({ cls:'issue-yel', text:'⚠ 管理業者が未定です。管理業者の選定・契約が先行します。選定に時間がかかる場合があります。' });
+  if (s.q15 === 'over50') issues.push({ cls:'issue-yel', text:'⚠ 宿泊室50㎡超のため消防法上「5項イ（旅館・ホテル等）」として扱われます。消防設備費用が増加します。' });
+  if (s.q17 === '3f-one') issues.push({ cls:'issue-yel', text:'⚠ 特定一階段等防火対象物（3階以上・階段1本）です。消防設備の特殊要件あり。管轄消防署との事前協議が必須です。' });
+  if (shoboChecked.includes('none') || shoboChecked.length === 0) issues.push({ cls:'issue-yel', text:'⚠ 消防設備の設置状況が不明または未設置です。消防設備の追加設置費用が発生する可能性があります。' });
+  if (bkChecked.includes('none') || bkChecked.length === 0) issues.push({ cls:'issue-yel', text:'⚠ 建築関係書類が手元にありません。面積・階数の確認に代替書類（固定資産税評価証明等）が必要になる場合があります。' });
+  if (s.q20 === 'recruit') issues.push({ cls:'issue-yel', text:'⚠ 入居者募集中の場合、実際の募集広告の写しが必要です。形式的な募集（高額家賃等）は認められません。' });
+  if (s.q21 === '1month') issues.push({ cls:'issue-yel', text:'⚠ 1ヶ月以内の開始希望ですが、消防法令適合通知書の取得だけで1〜3ヶ月かかります。スケジュールの調整が必要です。' });
+  if (s.q23 === 'yes') issues.push({ cls:'issue-yel', text:'⚠ 他への相談歴あり。前提情報に誤りが含まれている可能性があります。丁寧な確認が必要です。' });
+
+  // 消防法令適合通知書（常時）
+  const shoboNote = s.q5 === 'yokosuka'
+    ? '消防法令適合通知書は必須書類です（届出先：横須賀市消防局）。申請から取得まで最低1〜3ヶ月かかります。【最優先で着手】'
+    : '消防法令適合通知書は必須書類です（届出先：物件所在地の管轄消防署）。申請から取得まで最低1〜3ヶ月かかります。【最優先で着手】';
+  issues.push({ cls:'issue-yel', text:'🔥 ' + shoboNote });
+
+  // 問題なし（GREEN）
+  if (s.q8 === 'yes') issues.push({ cls:'issue-grn', text:'✔ 管理規約に民泊許可の明示あり。区分所有関連の追加書類が少なくなります。' });
+  if (s.q9 === 'own' && s.q10 === 'self') issues.push({ cls:'issue-grn', text:'✔ 本人名義の自己所有物件。権利関係の書類は最小限です。' });
+  if (s.q13 === 'resident') issues.push({ cls:'issue-grn', text:'✔ 家主居住型のため管理業者委託は不要です。' });
+
+  // ─── HTML生成 ───
+  let html = '';
+
+  // メタ情報（面談日・担当者・相談者）
+  const metaDate   = document.getElementById('meta-date')?.value || '';
+  const metaStaff  = document.getElementById('meta-staff')?.value || '';
+  const metaClient = document.getElementById('meta-client')?.value || '';
+  html += `<div style="display:flex;gap:24px;font-size:11px;color:var(--ink-light);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--rule);">`;
+  if (metaDate)   html += `<span>面談日：<strong style="color:var(--ink)">${escHtml(metaDate)}</strong></span>`;
+  if (metaStaff)  html += `<span>担当：<strong style="color:var(--ink)">${escHtml(metaStaff)}</strong></span>`;
+  if (metaClient) html += `<span>相談者：<strong style="color:var(--ink)">${escHtml(metaClient)}</strong></span>`;
+  html += `</div>`;
+
+  // セクション別回答一覧
+  sections.forEach(sec => {
+    html += `<div class="sum-section"><div class="sum-section-title">${sec.title}</div>`;
+    sec.rows.forEach(([k, v]) => {
+      html += `<div class="sum-row"><span class="sum-key">${k}</span><span class="sum-val">${escHtml(String(v))}</span></div>`;
+    });
+    html += `</div>`;
+  });
+
+  // 面談メモ
+  if (memoVal) {
+    html += `<div class="sum-section"><div class="sum-section-title">面談メモ</div>`;
+    html += `<div style="font-size:12px;white-space:pre-wrap;padding:8px;background:var(--paper-warm);border:1px solid var(--rule);">${escHtml(memoVal)}</div></div>`;
+  }
+
+  // 懸念事項・確認事項
+  html += `<div class="sum-section"><div class="sum-section-title">懸念事項・確認事項・追加費用発生リスク</div>`;
+  html += `<ul class="issues-list">`;
+  issues.forEach(({cls, text}) => {
+    html += `<li class="${cls}">${text}</li>`;
+  });
+  html += `</ul></div>`;
+
+  // 届出可否の初期判断
+  const fatal = issues.some(i => i.cls === 'issue-red');
+  const judgment = fatal
+    ? `<div style="background:var(--flag-red-bg);border:2px solid var(--flag-red);padding:12px 16px;border-radius:2px;color:#7b1a10;font-weight:700;font-size:13px;">⛔ 現時点では届出に進むことが困難な要因があります。上記の赤字事項を解決してから改めてご相談ください。</div>`
+    : `<div style="background:var(--flag-grn-bg);border:2px solid var(--flag-grn);padding:12px 16px;border-radius:2px;color:#1c5230;font-weight:700;font-size:13px;">✔ 届出に進める可能性があります。詳細確認・見積りのうえ、ご契約の方向でご案内できます。</div>`;
+  html += `<div class="sum-section"><div class="sum-section-title">届出可否の初期判断</div>${judgment}</div>`;
+
+  body.innerHTML = html;
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+
+function fmt(val, qid) {
+  if (val === undefined || val === null) return '—（未回答）';
+  return LABELS[qid]?.[val] ?? val;
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+
+// ══════════════════════════════
+// PRINT: サマリのみ別ウィンドウで印刷
+// ══════════════════════════════
+function printSummary() {
+  const summaryPanel = document.getElementById('summary-panel');
+  if (!summaryPanel.classList.contains('visible')) {
+    alert('先に「ヒアリング結果サマリを生成」ボタンを押してください。');
+    return;
+  }
+
+  // ヘッダーとサマリ本体のHTMLを取得
+  const headerHTML = document.querySelector('.page-header').outerHTML;
+  const summaryHTML = summaryPanel.outerHTML;
+
+  // Google Fontsのリンクタグを取得
+  const fontLink = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap">';
+
+  const printHTML = `<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>民泊初回ヒアリング結果サマリ</title>
+${fontLink}
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #1a1410; --ink-mid: #4a3f35; --ink-light: #8a7a6e;
+    --paper: #faf8f4; --paper-warm: #f3efe8; --rule: #d8d0c4;
+    --accent: #8b3a1a; --flag-red: #c0392b; --flag-yel: #d4870e; --flag-grn: #2e7d4f;
+    --flag-red-bg: #fdf2f1; --flag-yel-bg: #fefae8; --flag-grn-bg: #f0f7f3;
+  }
+  body { font-family: 'Noto Sans JP', sans-serif; font-size: 12px; color: var(--ink); background: #fff; }
+  .page-header { background: #1a1410; color: #fff; padding: 16px 24px 14px; display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 3px solid #8b3a1a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header-title { font-family: 'Noto Serif JP', serif; font-size: 18px; font-weight: 700; letter-spacing: .06em; }
+  .header-sub { font-size: 10px; color: #b0a898; letter-spacing: .12em; margin-top: 2px; }
+  .header-meta { text-align: right; font-size: 11px; color: #b0a898; }
+  .header-meta input { display: none; }
+  #summary-panel { display: block; margin: 0; border: none; }
+  .sum-head { background: #1a1410; color: #fff; padding: 10px 18px; font-family: 'Noto Serif JP', serif; font-size: 13px; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sum-body { padding: 16px 18px; }
+  .sum-section { margin-bottom: 16px; }
+  .sum-section-title { font-size: 10px; font-weight: 700; letter-spacing: .12em; color: var(--ink-light); border-bottom: 1px solid var(--rule); padding-bottom: 3px; margin-bottom: 7px; }
+  .sum-row { display: flex; gap: 8px; padding: 3px 0; border-bottom: 1px dotted var(--rule); font-size: 11.5px; align-items: flex-start; }
+  .sum-row:last-child { border-bottom: none; }
+  .sum-key { color: var(--ink-light); min-width: 160px; flex-shrink: 0; }
+  .sum-val { font-weight: 500; color: var(--ink); flex: 1; }
+  .issues-list { list-style: none; }
+  .issues-list li { padding: 5px 9px; margin-bottom: 4px; font-size: 11px; border-radius: 2px; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .issue-red { background: var(--flag-red-bg); border-left: 3px solid var(--flag-red); color: #7b1a10; }
+  .issue-yel { background: var(--flag-yel-bg); border-left: 3px solid var(--flag-yel); color: #7a4a05; }
+  .issue-grn { background: var(--flag-grn-bg); border-left: 3px solid var(--flag-grn); color: #1c5230; }
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+${headerHTML}
+${summaryHTML}
+<script>
+  // inputタグを非表示にしてから印刷
+  document.querySelectorAll('input[type="text"]').forEach(function(el) {
+    var span = document.createElement('span');
+    span.textContent = el.value;
+    span.style.color = '#b0a898';
+    span.style.fontSize = '11px';
+    el.parentNode.replaceChild(span, el);
+  });
+  window.onload = function() {
+    setTimeout(function() { window.print(); }, 400);
+  };
+<\/script>
+</body>
+</html>`;
+
+  const win = window.open('', '_blank', 'width=900,height=700');
+  if (!win) {
+    alert('ポップアップがブロックされました。ブラウザのポップアップ許可設定を確認してください。');
+    return;
+  }
+  win.document.open();
+  win.document.write(printHTML);
+  win.document.close();
+}
+
+// ══════════════════════════════
+// RESET
+// ══════════════════════════════
+function resetAll() {
+  if (!confirm('入力内容をすべてリセットしますか？')) return;
+  Object.keys(state).forEach(k => delete state[k]);
+  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('.alert-inline').forEach(a => a.classList.remove('visible'));
+  document.querySelectorAll('.q-block').forEach(b => {
+    b.classList.remove('answered','flagged','caution');
+  });
+  // すべてのq-blockをhiddenに（sec head は active のまま）
+  ['q2','q3','q4','q6','q7','q8','q10','q11','q12','q14','q15','q17','q18','q19','q21','q22'].forEach(q => {
+    document.getElementById(q)?.classList.add('hidden');
+  });
+  document.getElementById('summary-panel').classList.remove('visible');
+  document.getElementById('memo-main').value = '';
+  document.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = false);
+  updateProgress();
+}
+
+// ══════════════════════════════
+// INIT
+// ══════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  // 日付の自動入力
+  const today = new Date();
+  const y = today.getFullYear();
+  const m = today.getMonth() + 1;
+  const d = today.getDate();
+  document.getElementById('meta-date').value = `${y}年${m}月${d}日`;
+  updateProgress();
+});
+</script>
+</body>
+</html>
