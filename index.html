@@ -911,7 +911,7 @@ textarea.q-input { resize: vertical; min-height: 56px; }
     <span class="section-title">最後のご確認（重要）</span>
   </div>
   <div class="q-block active" id="legal" style="border:2px solid var(--flag-red);">
-    <div class="q-num">重要【必須】</div>
+    <div class="q-num">重要</div>
     <div class="q-text">物件が違法建築物でないことを確認してください。</div>
     <p style="font-size:12px;line-height:1.8;margin-bottom:8px;"><strong>違法建築物の場合、民泊の届出手続きを進めることができません。</strong>次の点をご確認ください。</p>
     <ul style="font-size:12px;line-height:1.8;margin:0 0 12px 1.4em;">
@@ -923,7 +923,7 @@ textarea.q-input { resize: vertical; min-height: 56px; }
     <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13px;font-weight:700;line-height:1.7;">
       <input type="checkbox" id="legal-check" style="width:20px;height:20px;flex-shrink:0;margin-top:1px;">
       <span>上記を確認しました。この物件は違法建築物ではありません。</span></label>
-    <p style="font-size:11px;line-height:1.7;color:var(--ink-mid);margin-top:10px;">確認できない場合や、当てはまるか迷う場合は、チェックを入れずに事務所へ直接ご相談ください。</p>
+    <p style="font-size:11px;line-height:1.7;color:var(--ink-mid);margin-top:10px;">確認できない場合や、当てはまるか迷う場合は、チェックを入れずにそのまま送信してください。</p>
   </div>
 </div>
 
@@ -1450,7 +1450,6 @@ async function sendSummary() {
     ['addr-input',   '物件の住所',                     !!val('addr-input')],
     ['chiban-input', '建物の所在・地番',               !!val('chiban-input')],
     ['kaoku-input',  '家屋番号',                       !!val('kaoku-input')],
-    ['legal-check',  '違法建築物でないことの確認',     document.getElementById('legal-check').checked],
   ];
   required.forEach(([id, , ok]) => document.getElementById(id).classList.toggle('field-error', !ok));
   const missing = required.filter(r => !r[2]);
