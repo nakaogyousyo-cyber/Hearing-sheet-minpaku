@@ -343,7 +343,7 @@ textarea.q-input { resize: vertical; min-height: 56px; }
 /* ─── PRINT ─── */
 @media print {
   .progress-wrap, .action-row { display: none !important; }
-  #sec1, #sec2, #sec3, #sec4, #sec5, #sec6, #sec7 { display: none !important; }
+  #sec1, #sec2, #sec3, #sec4, #sec5, #sec6, #sec7, #sec8 { display: none !important; }
   #summary-panel { display: block !important; page-break-before: avoid; }
   body { background: #fff; font-size: 12px; }
   .container { padding: 0 16px 20px; }
@@ -390,7 +390,6 @@ textarea.q-input { resize: vertical; min-height: 56px; }
   <div class="header-meta">
     面談日：<input type="text" id="meta-date" placeholder="　　年　月　日"><br>
     担当者：<input type="text" id="meta-staff" placeholder="中尾"><br>
-    相談者：<input type="text" id="meta-client" placeholder="氏名">
   </div>
 </header>
 
@@ -414,8 +413,11 @@ textarea.q-input { resize: vertical; min-height: 56px; }
 
   <!-- 連絡先 -->
   <div class="q-block active" id="contact">
-    <div class="q-num">ご連絡先</div>
-    <div class="q-text">電話番号またはメールアドレスを入力してください。（どちらか一方で構いません）</div>
+    <div class="q-num">お名前・ご連絡先【必須】</div>
+    <div class="q-text">ご相談者のお名前と、ご連絡先を入力してください。</div>
+    <span class="inline-label">お名前（氏名）</span>
+    <input type="text" class="q-input" id="meta-client" autocomplete="name" placeholder="例：逗子 太郎" style="width:100%;margin-bottom:10px;">
+    <div class="q-hint">電話番号とメールアドレスは、どちらか一方で構いません。</div>
     <span class="inline-label">電話番号</span>
     <input type="tel" class="q-input" id="contact-tel" autocomplete="tel" placeholder="例：090-0000-0000" style="width:100%;margin-bottom:10px;">
     <span class="inline-label">メールアドレス</span>
@@ -491,13 +493,25 @@ textarea.q-input { resize: vertical; min-height: 56px; }
   <!-- Q5: 物件住所入力 + 市区町村選択 -->
   <div class="q-block active" id="q5">
     <div class="q-num">Q-05</div>
-    <div class="q-text">民泊を行う物件の住所と市区町村を教えてください。</div>
+    <div class="q-text">民泊を行う物件の所在地を教えてください。【必須】</div>
 
     <div style="margin-bottom:12px;">
-      <span class="inline-label">住所（番地まで）</span>
+      <span class="inline-label">物件の住所（住居表示）</span>
+      <div class="q-hint">郵便物や宅配便の宛先に使う、普段の住所です。建物名・部屋番号まで入力してください。</div>
       <input type="text" class="q-input" id="addr-input"
-        placeholder="例：神奈川県鎌倉市山ノ内100番地"
-        style="width:100%;">
+        placeholder="例：神奈川県鎌倉市〇〇一丁目2番3号"
+        style="width:100%;margin-bottom:12px;">
+      <span class="inline-label">建物の所在・地番（登記上の表示）</span>
+      <div class="q-hint">建物の登記事項証明書（登記簿）の「所在」欄に書かれています。普段の住所とは異なる場合があります。わからない場合は「不明」と入力してください。</div>
+      <input type="text" class="q-input" id="chiban-input"
+        placeholder="例：鎌倉市〇〇一丁目123番地4"
+        style="width:100%;margin-bottom:12px;">
+      <span class="inline-label">家屋番号</span>
+      <div class="q-hint">同じ登記事項証明書の「家屋番号」欄に書かれています。わからない場合は「不明」、登記がない場合は「未登記」と入力してください。</div>
+      <input type="text" class="q-input" id="kaoku-input"
+        placeholder="例：123番4"
+        style="width:100%;margin-bottom:12px;">
+      <span class="inline-label">市区町村（選択してください）</span>
     </div>
 
     <div class="opts">
@@ -897,6 +911,29 @@ textarea.q-input { resize: vertical; min-height: 56px; }
   </div>
 </div>
 
+<!-- 最終確認：違法建築物でないこと -->
+<div class="section" id="sec8">
+  <div class="section-head">
+    <span class="section-num">SECTION 08</span>
+    <span class="section-title">最後のご確認（重要）</span>
+  </div>
+  <div class="q-block active" id="legal" style="border:2px solid var(--flag-red);">
+    <div class="q-num">重要【必須】</div>
+    <div class="q-text">物件が違法建築物でないことを確認してください。</div>
+    <p style="font-size:12px;line-height:1.8;margin-bottom:8px;"><strong>違法建築物の場合、民泊の届出手続きを進めることができません。</strong>次の点をご確認ください。</p>
+    <ul style="font-size:12px;line-height:1.8;margin:0 0 12px 1.4em;">
+      <li>建築確認が必要な新築・増改築を、確認を受けずに行っていない</li>
+      <li>建ぺい率・容積率などの制限を超える増築や、車庫・物置などの設置をしていない</li>
+      <li>図面と現在の建物の状態に、大きな違いがない</li>
+      <li>行政から建物の違反について、指導や是正命令を受けていない</li>
+    </ul>
+    <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13px;font-weight:700;line-height:1.7;">
+      <input type="checkbox" id="legal-check" style="width:20px;height:20px;flex-shrink:0;margin-top:1px;">
+      <span>上記を確認しました。この物件は違法建築物ではありません。</span></label>
+    <p style="font-size:11px;line-height:1.7;color:var(--ink-mid);margin-top:10px;">確認できない場合や、当てはまるか迷う場合は、チェックを入れずに事務所へ直接ご相談ください。</p>
+  </div>
+</div>
+
 <!-- ─── ACTION BUTTONS ─── -->
 <div class="action-row">
   <button class="btn-generate" onclick="generateSummary()">▸ ヒアリング結果サマリを生成</button>
@@ -1217,7 +1254,9 @@ function generateSummary() {
 
   // SEC 02: 物件・所在地
   const rows2 = [];
-  rows2.push(['物件住所',             addrVal]);
+  rows2.push(['物件の住所（住居表示）', addrVal]);
+  rows2.push(['建物の所在・地番',     document.getElementById('chiban-input').value.trim() || '—（未入力）']);
+  rows2.push(['家屋番号',             document.getElementById('kaoku-input').value.trim() || '—（未入力）']);
   rows2.push(['市区町村',             fmt(s.q5,'q5')]);
   rows2.push(['用途地域',             fmt(s.q6,'q6')]);
   rows2.push(['建物種別',             fmt(s.q7,'q7')]);
@@ -1270,6 +1309,8 @@ function generateSummary() {
   // SEC 07: その他
   const rows7 = [];
   rows7.push(['他への相談歴', fmt(s.q23,'q23')]);
+  const legalOk = document.getElementById('legal-check').checked;
+  rows7.push(['違法建築物でないことの確認', legalOk ? '確認済み（違法建築物ではない）' : '—（未確認）']);
   sections.push({ title:'その他', rows: rows7 });
 
   // ─── 問題点の抽出 ───
@@ -1282,6 +1323,9 @@ function generateSummary() {
   if (s.q16 === 'over500') issues.push({ cls:'issue-red', text:'⛔ 延床500㎡以上のため有線式自動火災報知設備が必要になる場合があります。設置費用が高額（15万〜数十万円超）になる可能性があります。' });
 
   // 注意（YELLOW）
+  issues.push({ cls:'issue-yel', text: legalOk
+    ? '⚠ 違法建築物でないことは相談者の自己申告です。確認済証・検査済証、図面と現況の一致を確認してください。'
+    : '⚠ 違法建築物でないことの確認が取れていません。届出を進める前に必ず確認してください。' });
   if (s.q1 === 'hojin') issues.push({ cls:'issue-yel', text:'⚠ 法人申請のため、役員全員分（' + fmt(s.q3,'q3') + '）の身分証明書・破産非該当証明が必要です。本籍地市区町村窓口での取得が必要なため、早期対応を。' });
   if (s.q2 === 'foreign') issues.push({ cls:'issue-yel', text:'⚠ 外国籍のため、本国政府等発行の証明書が必要です。取得に時間がかかる場合があります。' });
   if (s.q4 === 'no') issues.push({ cls:'issue-yel', text:'⚠ 定款が手元にありません。設立時書類の確認が必要です。登記事項証明書との照合が必須です。' });
@@ -1388,10 +1432,19 @@ async function sendSummary() {
   const btn = document.getElementById('btn-send');
   const status = document.getElementById('send-status');
   if (!SEND_URL) { status.textContent = '送信先が未設定です。'; return; }
-  const tel = document.getElementById('contact-tel');
-  if (!tel.value.trim() && !document.getElementById('contact-mail').value.trim()) {
-    status.textContent = '電話番号またはメールアドレスを入力してから送信してください。';
-    tel.focus();
+  const val = id => document.getElementById(id).value.trim();
+  const required = [
+    ['meta-client',  'お名前',                         !!val('meta-client')],
+    ['contact-tel',  '電話番号またはメールアドレス',   !!(val('contact-tel') || val('contact-mail'))],
+    ['addr-input',   '物件の住所',                     !!val('addr-input')],
+    ['chiban-input', '建物の所在・地番',               !!val('chiban-input')],
+    ['kaoku-input',  '家屋番号',                       !!val('kaoku-input')],
+    ['legal-check',  '違法建築物でないことの確認',     document.getElementById('legal-check').checked],
+  ];
+  required.forEach(([id, , ok]) => { document.getElementById(id).style.outline = ok ? '' : '2px solid var(--flag-red)'; });
+  const missing = required.filter(r => !r[2]);
+  if (missing.length) {
+    status.textContent = '未入力の必須項目があります（赤枠の欄）：' + missing.map(r => r[1]).join('、');
     return;
   }
   generateSummary(); // 最新の回答で作り直す
@@ -1429,8 +1482,11 @@ function resetAll() {
   document.getElementById('btn-send').disabled = false;
   document.getElementById('send-status').textContent = '';
   document.getElementById('memo-main').value = '';
-  document.getElementById('contact-tel').value = '';
-  document.getElementById('contact-mail').value = '';
+  ['meta-client','contact-tel','contact-mail','addr-input','chiban-input','kaoku-input','legal-check'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el.type !== 'checkbox') el.value = '';
+    el.style.outline = '';
+  });
   document.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = false);
   updateProgress();
 }
