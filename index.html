@@ -510,7 +510,7 @@ textarea.q-input { resize: vertical; min-height: 56px; }
 
     <div style="margin-bottom:12px;">
       <span class="inline-label">物件の住所（住居表示）</span>
-      <div class="q-hint">郵便物や宅配便の宛先に使う、普段の住所です。建物名・部屋番号まで入力してください。</div>
+      <div class="q-hint">郵便物や宅配便の宛先に使う、普段の住所です。都道府県・市区町村から、建物名・部屋番号まで入力してください。</div>
       <input type="text" class="q-input" id="addr-input"
         placeholder="例：神奈川県鎌倉市〇〇一丁目2番3号"
         style="width:100%;margin-bottom:12px;">
@@ -524,26 +524,6 @@ textarea.q-input { resize: vertical; min-height: 56px; }
       <input type="text" class="q-input" id="kaoku-input"
         placeholder="例：123番4"
         style="width:100%;margin-bottom:12px;">
-      <span class="inline-label">市区町村（選択してください）</span>
-    </div>
-
-    <div class="opts">
-      <button class="opt-btn" data-q="q5" data-val="kamakura" onclick="answer('q5','kamakura',this)">鎌倉市</button>
-      <button class="opt-btn" data-q="q5" data-val="zushi"    onclick="answer('q5','zushi',this)">逗子市</button>
-      <button class="opt-btn" data-q="q5" data-val="hayama"   onclick="answer('q5','hayama',this)">葉山町</button>
-      <button class="opt-btn" data-q="q5" data-val="yokosuka" onclick="answer('q5','yokosuka',this)">横須賀市</button>
-      <button class="opt-btn" data-q="q5" data-val="miura"    onclick="answer('q5','miura',this)">三浦市</button>
-      <button class="opt-btn" data-q="q5" data-val="other"    onclick="answer('q5','other',this)">その他（神奈川県内）</button>
-    </div>
-
-    <div class="alert-inline alert-yel" id="q5-flag-kamakura">
-      【鎌倉保健所管轄】届出先は神奈川県知事。周辺住民への周知＋自治会長等への事前連絡が必須（上乗せ条例）。
-    </div>
-    <div class="alert-inline alert-yel" id="q5-flag-yokosuka">
-      【横須賀市】保健所設置市のため届出先は横須賀市長。安全措置チェックリストと周辺住民周知報告書は提出不要（保管義務あり）。
-    </div>
-    <div class="alert-inline alert-yel" id="q5-flag-miura">
-      【三浦保健所管轄】届出先は神奈川県知事。周辺住民への周知報告書の提出が必要。
     </div>
   </div>
 
@@ -1140,8 +1120,8 @@ function showNextQuestions() {
 
   // Q5: 常に表示（Q1回答後）
   setVisible('q5', s.q1 !== undefined);
-  // Q6: Q5回答後
-  setVisible('q6', s.q5 !== undefined);
+  // Q6: Q1回答後
+  setVisible('q6', s.q1 !== undefined);
   // Q7: Q6回答後
   setVisible('q7', s.q6 !== undefined);
   // Q8: マンションのみ
@@ -1270,7 +1250,6 @@ function generateSummary() {
   rows2.push(['物件の住所（住居表示）', addrVal]);
   rows2.push(['建物の所在・地番',     document.getElementById('chiban-input').value.trim() || '—（未入力）']);
   rows2.push(['家屋番号',             document.getElementById('kaoku-input').value.trim() || '—（未入力）']);
-  rows2.push(['市区町村',             fmt(s.q5,'q5')]);
   rows2.push(['用途地域',             fmt(s.q6,'q6')]);
   rows2.push(['建物種別',             fmt(s.q7,'q7')]);
   if (s.q7 === 'mansion' || s.q7 === 'apt-whole' || s.q8 !== undefined) {
@@ -1364,7 +1343,7 @@ function generateSummary() {
   if (s.q23 === 'yes') issues.push({ cls:'issue-yel', text:'⚠ 他への相談歴あり。前提情報に誤りが含まれている可能性があります。丁寧な確認が必要です。' });
 
   // 消防法令適合通知書（常時）
-  const shoboNote = s.q5 === 'yokosuka'
+  const shoboNote = addrVal.includes('横須賀市')
     ? '消防法令適合通知書は必須書類です（届出先：横須賀市消防局）。申請から取得まで最低1〜3ヶ月かかります。【最優先で着手】'
     : '消防法令適合通知書は必須書類です（届出先：物件所在地の管轄消防署）。申請から取得まで最低1〜3ヶ月かかります。【最優先で着手】';
   issues.push({ cls:'issue-yel', text:'🔥 ' + shoboNote });
@@ -1504,6 +1483,13 @@ async function sendSummary() {
 // 入力したら赤い表示を消す
 document.addEventListener('input', e => {
   e.target.classList.remove('field-error');
+  if (e.target.id === 'addr-input') {
+    // 住所が入ったら Q-05 を回答済みとして扱う
+    const filled = !!e.target.value.trim();
+    if (filled) state.q5 = 'entered'; else delete state.q5;
+    document.getElementById('q5').classList.toggle('answered', filled);
+    updateProgress();
+  }
   if (e.target.id === 'contact-mail') document.getElementById('contact-tel').classList.remove('field-error');
 });
 
