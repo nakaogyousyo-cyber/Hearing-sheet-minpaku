@@ -351,6 +351,8 @@ textarea.q-input { resize: vertical; min-height: 56px; }
   .sum-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .issue-red, .issue-yel, .issue-grn { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   #summary-panel { border: none; }
+  .header-meta input::placeholder { color: transparent; }
+  .sum-row, .issues-list li, .sum-section:last-child { break-inside: avoid; }
 }
 
 /* ─── MISC ─── */
@@ -884,6 +886,11 @@ textarea.q-input { resize: vertical; min-height: 56px; }
 <div id="summary-panel">
   <div class="sum-head">📋 初回ヒアリング結果サマリ</div>
   <div class="sum-body" id="summary-body"></div>
+  <div class="action-row" style="margin:0;padding:0 18px 18px;">
+    <p style="width:100%;font-size:11px;color:var(--ink-light);margin-bottom:8px;">「送信する」を押すと、入力内容が行政書士中尾幸樹事務所へメールで送られます。<br>ご入力いただいた個人情報は、民泊に関するご相談への対応、お見積り及びご連絡のために利用します。</p>
+    <button class="btn-generate" id="btn-send" onclick="sendSummary()">送信する</button>
+    <span id="send-status" role="status" style="font-size:12px;margin-left:10px;"></span>
+  </div>
 </div>
 
 </div><!-- /container -->
@@ -959,6 +966,7 @@ function showFlag(id, show) {
 }
 
 function updateFlags(qid, val) {
+  return; // 設問ごとの事務所向けコメントは画面に出さない（内容はメールに記載）
   // q1
   if (qid === 'q1') { showFlag('q1-flag-hojin', val === 'hojin'); }
   // q2
@@ -1300,20 +1308,14 @@ function generateSummary() {
     html += `<div style="font-size:12px;white-space:pre-wrap;padding:8px;background:var(--paper-warm);border:1px solid var(--rule);">${escHtml(memoVal)}</div></div>`;
   }
 
-  // 懸念事項・確認事項
-  html += `<div class="sum-section"><div class="sum-section-title">懸念事項・確認事項・追加費用発生リスク</div>`;
-  html += `<ul class="issues-list">`;
-  issues.forEach(({cls, text}) => {
-    html += `<li class="${cls}">${text}</li>`;
-  });
-  html += `</ul></div>`;
-
-  // 届出可否の初期判断
+  // 懸念事項と初期判断は事務所向け。画面・印刷には出さず、メールにだけ載せる
   const fatal = issues.some(i => i.cls === 'issue-red');
-  const judgment = fatal
-    ? `<div style="background:var(--flag-red-bg);border:2px solid var(--flag-red);padding:12px 16px;border-radius:2px;color:#7b1a10;font-weight:700;font-size:13px;">⛔ 現時点では届出に進むことが困難な要因があります。上記の赤字事項を解決してから改めてご相談ください。</div>`
-    : `<div style="background:var(--flag-grn-bg);border:2px solid var(--flag-grn);padding:12px 16px;border-radius:2px;color:#1c5230;font-weight:700;font-size:13px;">✔ 届出に進める可能性があります。詳細確認・見積りのうえ、ご契約の方向でご案内できます。</div>`;
-  html += `<div class="sum-section"><div class="sum-section-title">届出可否の初期判断</div>${judgment}</div>`;
+  officeNotes = '【事務所用】懸念事項・確認事項・追加費用発生リスク\n'
+    + issues.map(i => '・' + i.text).join('\n')
+    + '\n\n【事務所用】届出可否の初期判断\n'
+    + (fatal
+      ? '⛔ 現時点では届出に進むことが困難な要因があります。'
+      : '✔ 届出に進める可能性があります。詳細確認・見積りのうえ、ご契約の方向でご案内できます。');
 
   body.innerHTML = html;
   panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1331,88 +1333,38 @@ function escHtml(s) {
 
 
 // ══════════════════════════════
-// PRINT: サマリのみ別ウィンドウで印刷
+// PRINT: サマリのみ印刷（@media print で入力欄を隠す）
 // ══════════════════════════════
 function printSummary() {
-  const summaryPanel = document.getElementById('summary-panel');
-  if (!summaryPanel.classList.contains('visible')) {
-    alert('先に「ヒアリング結果サマリを生成」ボタンを押してください。');
-    return;
-  }
+  // 最新の回答でサマリを作り直してから、この画面のまま印刷する
+  generateSummary();
+  window.print();
+}
 
-  // ヘッダーとサマリ本体のHTMLを取得
-  const headerHTML = document.querySelector('.page-header').outerHTML;
-  const summaryHTML = summaryPanel.outerHTML;
+// ══════════════════════════════
+// SEND: サマリをメール送信（Google Apps Script経由）
+// ══════════════════════════════
+const SEND_URL = 'https://script.google.com/macros/s/AKfycbxjNEGcOTqsMExFrkUkZx7ZLo3PAi2l04NsMQ3Gy7cIWJcPTD0_VhYKgh6emdaitgk/exec'; // Apps ScriptのウェブアプリURL
+let officeNotes = ''; // 事務所向けコメント（画面には出さず、メールにだけ載せる）
 
-  // Google Fontsのリンクタグを取得
-  const fontLink = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap">';
-
-  const printHTML = `<!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<title>民泊初回ヒアリング結果サマリ</title>
-${fontLink}
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --ink: #1a1410; --ink-mid: #4a3f35; --ink-light: #8a7a6e;
-    --paper: #faf8f4; --paper-warm: #f3efe8; --rule: #d8d0c4;
-    --accent: #8b3a1a; --flag-red: #c0392b; --flag-yel: #d4870e; --flag-grn: #2e7d4f;
-    --flag-red-bg: #fdf2f1; --flag-yel-bg: #fefae8; --flag-grn-bg: #f0f7f3;
+async function sendSummary() {
+  const btn = document.getElementById('btn-send');
+  const status = document.getElementById('send-status');
+  if (!SEND_URL) { status.textContent = '送信先が未設定です。'; return; }
+  generateSummary(); // 最新の回答で作り直す
+  const client = document.getElementById('meta-client').value.trim();
+  const text = document.getElementById('summary-body').innerText + '\n\n' + officeNotes;
+  btn.disabled = true;
+  status.textContent = '送信中…';
+  try {
+    const res = await fetch(SEND_URL, { method: 'POST', body: JSON.stringify({ client, text }) });
+    const data = await res.json();
+    if (!data.ok) throw new Error('send failed');
+    status.textContent = '送信しました。';
+  } catch (e) {
+    status.textContent = '送信を確認できませんでした。お手数ですが事務所へご連絡ください。';
+    btn.disabled = false;
   }
-  body { font-family: 'Noto Sans JP', sans-serif; font-size: 12px; color: var(--ink); background: #fff; }
-  .page-header { background: #1a1410; color: #fff; padding: 16px 24px 14px; display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 3px solid #8b3a1a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .header-title { font-family: 'Noto Serif JP', serif; font-size: 18px; font-weight: 700; letter-spacing: .06em; }
-  .header-sub { font-size: 10px; color: #b0a898; letter-spacing: .12em; margin-top: 2px; }
-  .header-meta { text-align: right; font-size: 11px; color: #b0a898; }
-  .header-meta input { display: none; }
-  #summary-panel { display: block; margin: 0; border: none; }
-  .sum-head { background: #1a1410; color: #fff; padding: 10px 18px; font-family: 'Noto Serif JP', serif; font-size: 13px; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .sum-body { padding: 16px 18px; }
-  .sum-section { margin-bottom: 16px; }
-  .sum-section-title { font-size: 10px; font-weight: 700; letter-spacing: .12em; color: var(--ink-light); border-bottom: 1px solid var(--rule); padding-bottom: 3px; margin-bottom: 7px; }
-  .sum-row { display: flex; gap: 8px; padding: 3px 0; border-bottom: 1px dotted var(--rule); font-size: 11.5px; align-items: flex-start; }
-  .sum-row:last-child { border-bottom: none; }
-  .sum-key { color: var(--ink-light); min-width: 160px; flex-shrink: 0; }
-  .sum-val { font-weight: 500; color: var(--ink); flex: 1; }
-  .issues-list { list-style: none; }
-  .issues-list li { padding: 5px 9px; margin-bottom: 4px; font-size: 11px; border-radius: 2px; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .issue-red { background: var(--flag-red-bg); border-left: 3px solid var(--flag-red); color: #7b1a10; }
-  .issue-yel { background: var(--flag-yel-bg); border-left: 3px solid var(--flag-yel); color: #7a4a05; }
-  .issue-grn { background: var(--flag-grn-bg); border-left: 3px solid var(--flag-grn); color: #1c5230; }
-  @media print {
-    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  }
-</style>
-</head>
-<body>
-${headerHTML}
-${summaryHTML}
-<script>
-  // inputタグを非表示にしてから印刷
-  document.querySelectorAll('input[type="text"]').forEach(function(el) {
-    var span = document.createElement('span');
-    span.textContent = el.value;
-    span.style.color = '#b0a898';
-    span.style.fontSize = '11px';
-    el.parentNode.replaceChild(span, el);
-  });
-  window.onload = function() {
-    setTimeout(function() { window.print(); }, 400);
-  };
-<\/script>
-</body>
-</html>`;
-
-  const win = window.open('', '_blank', 'width=900,height=700');
-  if (!win) {
-    alert('ポップアップがブロックされました。ブラウザのポップアップ許可設定を確認してください。');
-    return;
-  }
-  win.document.open();
-  win.document.write(printHTML);
-  win.document.close();
 }
 
 // ══════════════════════════════
@@ -1431,6 +1383,8 @@ function resetAll() {
     document.getElementById(q)?.classList.add('hidden');
   });
   document.getElementById('summary-panel').classList.remove('visible');
+  document.getElementById('btn-send').disabled = false;
+  document.getElementById('send-status').textContent = '';
   document.getElementById('memo-main').value = '';
   document.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = false);
   updateProgress();
