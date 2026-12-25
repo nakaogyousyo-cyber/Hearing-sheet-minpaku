@@ -412,6 +412,16 @@ textarea.q-input { resize: vertical; min-height: 56px; }
     <span class="section-title">申請者・事業主</span>
   </div>
 
+  <!-- 連絡先 -->
+  <div class="q-block active" id="contact">
+    <div class="q-num">ご連絡先</div>
+    <div class="q-text">電話番号またはメールアドレスを入力してください。（どちらか一方で構いません）</div>
+    <span class="inline-label">電話番号</span>
+    <input type="tel" class="q-input" id="contact-tel" autocomplete="tel" placeholder="例：090-0000-0000" style="width:100%;margin-bottom:10px;">
+    <span class="inline-label">メールアドレス</span>
+    <input type="email" class="q-input" id="contact-mail" autocomplete="email" placeholder="例：name@example.com" style="width:100%;">
+  </div>
+
   <!-- Q1: 個人 / 法人 -->
   <div class="q-block active" id="q1">
     <div class="q-num">Q-01</div>
@@ -670,7 +680,19 @@ textarea.q-input { resize: vertical; min-height: 56px; }
     </div>
   </div>
 
-  <!-- Q14: 不在型 → 管理業者の有無 -->
+  <!-- Q13-2: 居住型 → 居室の数（5を超えると委託が必要） -->
+  <div class="q-block hidden" id="q13b">
+    <div class="q-num">Q-13-2</div>
+    <div class="q-text">届出をする住宅の居室はいくつありますか？</div>
+    <div class="q-hint">数え方に迷う場合は「わからない」を選んでください。</div>
+    <div class="opts">
+      <button class="opt-btn" data-q="q13b" data-val="le5" onclick="answer('q13b','le5',this)">5室以下</button>
+      <button class="opt-btn" data-q="q13b" data-val="over5" onclick="answer('q13b','over5',this)">6室以上</button>
+      <button class="opt-btn" data-q="q13b" data-val="unknown" onclick="answer('q13b','unknown',this)">わからない</button>
+    </div>
+  </div>
+
+  <!-- Q14: 不在型・居室5超 → 管理業者の有無 -->
   <div class="q-block hidden" id="q14">
     <div class="q-num">Q-14</div>
     <div class="q-text">住宅宿泊管理業者はすでに決まっていますか？</div>
@@ -902,7 +924,7 @@ textarea.q-input { resize: vertical; min-height: 56px; }
 const state = {};
 
 // 全質問IDと依存関係の定義
-const QUESTIONS = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','q11','q12','q13','q14','q15','q16','q17','q18','q19','q20','q21','q22','q23','q24'];
+const QUESTIONS = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','q11','q12','q13','q13b','q14','q15','q16','q17','q18','q19','q20','q21','q22','q23','q24'];
 const TOTAL_REQUIRED = QUESTIONS.length - 1; // q24はメモなのでカウント除外したいが含める
 
 // ラベルマッピング
@@ -920,6 +942,7 @@ const LABELS = {
   q11: { agreed:'了解済み', 'not-yet':'未話し合い', refused:'断られた' },
   q12: { 'no-ban':'禁止条項なし', ban:'禁止条項あり', unknown:'未確認' },
   q13: { resident:'家主居住型', absent:'家主不在型' },
+  q13b: { le5:'5室以下', over5:'6室以上', unknown:'わからない' },
   q14: { yes:'決まっている', no:'未決定' },
   q15: { under50:'50㎡以下', over50:'50㎡超', unknown:'不明' },
   q16: { under150:'150㎡未満', '150to300':'150〜300㎡未満', '300to500':'300〜500㎡未満', over500:'500㎡以上', unknown:'不明' },
@@ -1089,8 +1112,10 @@ function showNextQuestions() {
     (s.q11 === 'refused') ||
     (s.q10 === 'deceased');
   setVisible('q13', s.q9 !== undefined && !blocked);
-  // Q14: 不在型のみ
-  setVisible('q14', s.q13 === 'absent');
+  // Q13-2: 居住型のみ
+  setVisible('q13b', s.q13 === 'resident' && !blocked);
+  // Q14: 管理業者への委託が必要な場合のみ
+  setVisible('q14', needsManager() && !blocked);
   // Q15: Q13回答後
   setVisible('q15', s.q13 !== undefined);
 
@@ -1114,6 +1139,11 @@ function showNextQuestions() {
   // Q23/24: 常時表示
   setVisible('q23', s.q1 !== undefined);
   setVisible('q24', s.q1 !== undefined);
+}
+
+// 管理業者への委託が必要か（家主不在型、または居室が5を超える場合）
+function needsManager() {
+  return state.q13 === 'absent' || (state.q13 === 'resident' && state.q13b === 'over5');
 }
 
 function setVisible(qid, visible) {
@@ -1175,6 +1205,8 @@ function generateSummary() {
 
   // SEC 01: 申請者
   const rows1 = [];
+  rows1.push(['電話番号',         document.getElementById('contact-tel').value.trim() || '—（未入力）']);
+  rows1.push(['メールアドレス',   document.getElementById('contact-mail').value.trim() || '—（未入力）']);
   rows1.push(['申請者区分',       fmt(s.q1,'q1')]);
   rows1.push(['代表者国籍',       fmt(s.q2,'q2')]);
   if (s.q1 === 'hojin' || s.q3 !== undefined) {
@@ -1209,7 +1241,10 @@ function generateSummary() {
   // SEC 04: 運営スタイル
   const rows4 = [];
   rows4.push(['家主居住 / 不在',   fmt(s.q13,'q13')]);
-  if (s.q13 === 'absent' || s.q14 !== undefined) {
+  if (s.q13 === 'resident') {
+    rows4.push(['居室の数',         fmt(s.q13b,'q13b')]);
+  }
+  if (needsManager()) {
     rows4.push(['住宅宿泊管理業者', fmt(s.q14,'q14')]);
   }
   rows4.push(['宿泊室面積（目安）', fmt(s.q15,'q15')]);
@@ -1260,7 +1295,9 @@ function generateSummary() {
   if (s.q11 === 'not-yet') issues.push({ cls:'issue-yel', text:'⚠ 大家さんへの承諾申請がまだです。これが最優先事項です。承諾なしでは手続きを進められません。' });
   if (s.q12 === 'ban') issues.push({ cls:'issue-yel', text:'⚠ 賃貸借契約書に転貸禁止条項があります。大家承諾書の文面に注意が必要です。' });
   if (s.q13 === 'absent') issues.push({ cls:'issue-yel', text:'⚠ 家主不在型のため住宅宿泊管理業者への委託が法律上必須です（住宅宿泊事業法第11条）。管理業者との契約書（法34条書面）が届出書類になります。' });
-  if (s.q14 === 'no') issues.push({ cls:'issue-yel', text:'⚠ 管理業者が未定です。管理業者の選定・契約が先行します。選定に時間がかかる場合があります。' });
+  if (s.q13 === 'resident' && s.q13b === 'over5') issues.push({ cls:'issue-yel', text:'⚠ 居室が5を超えるため、家主居住型でも原則として住宅宿泊管理業者への委託が必要です（住宅宿泊事業法第11条）。事業者自身が管理業者で、自ら管理する場合を除きます。' });
+  if (s.q13 === 'resident' && s.q13b !== 'over5' && s.q13b !== 'le5') issues.push({ cls:'issue-yel', text:'⚠ 居室の数が未確認です。5を超える場合は、家主居住型でも原則として管理業者への委託が必要です。' });
+  if (needsManager() && s.q14 === 'no') issues.push({ cls:'issue-yel', text:'⚠ 管理業者が未定です。管理業者の選定・契約が先行します。選定に時間がかかる場合があります。' });
   if (s.q15 === 'over50') issues.push({ cls:'issue-yel', text:'⚠ 宿泊室50㎡超のため消防法上「5項イ（旅館・ホテル等）」として扱われます。消防設備費用が増加します。' });
   if (s.q17 === '3f-one') issues.push({ cls:'issue-yel', text:'⚠ 特定一階段等防火対象物（3階以上・階段1本）です。消防設備の特殊要件あり。管轄消防署との事前協議が必須です。' });
   if (shoboChecked.includes('none') || shoboChecked.length === 0) issues.push({ cls:'issue-yel', text:'⚠ 消防設備の設置状況が不明または未設置です。消防設備の追加設置費用が発生する可能性があります。' });
@@ -1278,7 +1315,7 @@ function generateSummary() {
   // 問題なし（GREEN）
   if (s.q8 === 'yes') issues.push({ cls:'issue-grn', text:'✔ 管理規約に民泊許可の明示あり。区分所有関連の追加書類が少なくなります。' });
   if (s.q9 === 'own' && s.q10 === 'self') issues.push({ cls:'issue-grn', text:'✔ 本人名義の自己所有物件。権利関係の書類は最小限です。' });
-  if (s.q13 === 'resident') issues.push({ cls:'issue-grn', text:'✔ 家主居住型のため管理業者委託は不要です。' });
+  if (s.q13 === 'resident' && s.q13b === 'le5') issues.push({ cls:'issue-grn', text:'✔ 家主居住型で居室が5以下のため管理業者委託は不要です。' });
 
   // ─── HTML生成 ───
   let html = '';
@@ -1351,6 +1388,12 @@ async function sendSummary() {
   const btn = document.getElementById('btn-send');
   const status = document.getElementById('send-status');
   if (!SEND_URL) { status.textContent = '送信先が未設定です。'; return; }
+  const tel = document.getElementById('contact-tel');
+  if (!tel.value.trim() && !document.getElementById('contact-mail').value.trim()) {
+    status.textContent = '電話番号またはメールアドレスを入力してから送信してください。';
+    tel.focus();
+    return;
+  }
   generateSummary(); // 最新の回答で作り直す
   const client = document.getElementById('meta-client').value.trim();
   const text = document.getElementById('summary-body').innerText + '\n\n' + officeNotes;
@@ -1379,13 +1422,15 @@ function resetAll() {
     b.classList.remove('answered','flagged','caution');
   });
   // すべてのq-blockをhiddenに（sec head は active のまま）
-  ['q2','q3','q4','q6','q7','q8','q10','q11','q12','q14','q15','q17','q18','q19','q21','q22'].forEach(q => {
+  ['q2','q3','q4','q6','q7','q8','q10','q11','q12','q13b','q14','q15','q17','q18','q19','q21','q22'].forEach(q => {
     document.getElementById(q)?.classList.add('hidden');
   });
   document.getElementById('summary-panel').classList.remove('visible');
   document.getElementById('btn-send').disabled = false;
   document.getElementById('send-status').textContent = '';
   document.getElementById('memo-main').value = '';
+  document.getElementById('contact-tel').value = '';
+  document.getElementById('contact-mail').value = '';
   document.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = false);
   updateProgress();
 }
