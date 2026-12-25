@@ -340,6 +340,19 @@ textarea.q-input { resize: vertical; min-height: 56px; }
 .btn-reset:hover { border-color: var(--ink-light); color: var(--ink); }
 .action-row { display: flex; align-items: center; margin-top: 22px; flex-wrap: wrap; gap: 4px; }
 
+/* ─── SEND ─── */
+#summary-panel { scroll-margin-top: 56px; }
+.send-guide { margin: 14px 18px 0; padding: 12px 14px; background: var(--flag-yel-bg); border: 2px solid var(--flag-yel); color: #7a4a05; font-size: 14px; font-weight: 700; line-height: 1.7; }
+.send-box { padding: 0 18px 22px; }
+#send-status { display: none; margin-bottom: 14px; padding: 14px 16px; font-size: 14px; line-height: 1.7; border-radius: 4px; }
+#send-status.error { display: block; background: var(--flag-red); color: #fff; font-weight: 700; }
+#send-status.done { display: block; background: var(--flag-grn-bg); border: 2px solid var(--flag-grn); color: #1c5230; font-weight: 700; }
+#send-status button { display: block; width: 100%; margin-top: 8px; padding: 10px 12px; background: #fff; color: #7b1a10; border: none; border-radius: 3px; font: inherit; text-align: left; cursor: pointer; }
+#btn-send { width: 100%; padding: 16px; font-size: 16px; font-weight: 700; }
+#btn-send:disabled { background: #8a7a6e; cursor: default; }
+#btn-send.sent { background: var(--flag-grn); }
+.field-error { outline: 3px solid var(--flag-red); background: var(--flag-red-bg) !important; }
+
 /* ─── PRINT ─── */
 @media print {
   .progress-wrap, .action-row { display: none !important; }
@@ -936,18 +949,19 @@ textarea.q-input { resize: vertical; min-height: 56px; }
 
 <!-- ─── ACTION BUTTONS ─── -->
 <div class="action-row">
-  <button class="btn-generate" onclick="generateSummary()">▸ ヒアリング結果サマリを生成</button>
+  <button class="btn-generate" onclick="showSummary()">▸ ヒアリング結果サマリを生成</button>
   <button class="btn-reset" onclick="resetAll()">リセット</button>
 </div>
 
 <!-- ─── SUMMARY PANEL ─── -->
 <div id="summary-panel">
   <div class="sum-head">📋 初回ヒアリング結果サマリ</div>
+  <div class="send-guide" id="send-guide">まだ送信は完了していません。<br>サマリーの内容を確認し、下へスクロールして「送信する」ボタンを押してください。↓</div>
   <div class="sum-body" id="summary-body"></div>
-  <div class="action-row" style="margin:0;padding:0 18px 18px;">
+  <div class="send-box">
     <p style="width:100%;font-size:11px;color:var(--ink-light);margin-bottom:8px;">「送信する」を押すと、入力内容が行政書士中尾幸樹事務所へメールで送られます。<br>ご入力いただいた個人情報は、民泊に関するご相談への対応、お見積り及びご連絡のために利用します。</p>
+    <div id="send-status" role="alert"></div>
     <button class="btn-generate" id="btn-send" onclick="sendSummary()">送信する</button>
-    <span id="send-status" role="status" style="font-size:12px;margin-left:10px;"></span>
   </div>
 </div>
 
@@ -1398,7 +1412,6 @@ function generateSummary() {
       : '✔ 届出に進める可能性があります。詳細確認・見積りのうえ、ご契約の方向でご案内できます。');
 
   body.innerHTML = html;
-  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 
@@ -1418,40 +1431,81 @@ function escHtml(s) {
 const SEND_URL = 'https://script.google.com/macros/s/AKfycbxjNEGcOTqsMExFrkUkZx7ZLo3PAi2l04NsMQ3Gy7cIWJcPTD0_VhYKgh6emdaitgk/exec'; // Apps ScriptのウェブアプリURL
 let officeNotes = ''; // 事務所向けコメント（画面には出さず、メールにだけ載せる）
 
-async function sendSummary() {
+// 「サマリを生成」ボタン：送信前の状態に戻してサマリーを表示する
+function showSummary() {
+  setSendState('ready');
+  generateSummary();
+  document.getElementById('summary-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// 送信ボタンと案内の見た目を切り替える（ready / sending / sent）
+function setSendState(state) {
   const btn = document.getElementById('btn-send');
-  const status = document.getElementById('send-status');
-  if (!SEND_URL) { status.textContent = '送信先が未設定です。'; return; }
+  btn.disabled = state !== 'ready';
+  btn.classList.toggle('sent', state === 'sent');
+  btn.textContent = { ready: '送信する', sending: '送信中…', sent: '✓ 送信済み' }[state];
+  document.getElementById('send-guide').style.display = state === 'sent' ? 'none' : '';
+  setSendMessage('', state === 'sent' ? '✓ 送信が完了しました。ありがとうございました。' : '');
+  if (state === 'sent') document.getElementById('send-status').className = 'done';
+}
+
+function setSendMessage(cls, text) {
+  const box = document.getElementById('send-status');
+  box.className = cls;
+  box.textContent = text;
+}
+
+// 未入力の欄へ移動する（まだ表示されていない欄なら最初の質問へ）
+function jumpTo(id) {
+  let el = document.getElementById(id);
+  if (!el.offsetParent) el = document.getElementById('q1');
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el.focus({ preventScroll: true });
+}
+
+async function sendSummary() {
   const val = id => document.getElementById(id).value.trim();
   const required = [
     ['meta-client',  'お名前',                         !!val('meta-client')],
-    ['contact-tel',  '電話番号またはメールアドレス',   !!(val('contact-tel') || val('contact-mail'))],
+    ['contact-tel',  '連絡先（電話番号またはメールアドレス）', !!(val('contact-tel') || val('contact-mail'))],
     ['addr-input',   '物件の住所',                     !!val('addr-input')],
     ['chiban-input', '建物の所在・地番',               !!val('chiban-input')],
     ['kaoku-input',  '家屋番号',                       !!val('kaoku-input')],
     ['legal-check',  '違法建築物でないことの確認',     document.getElementById('legal-check').checked],
   ];
-  required.forEach(([id, , ok]) => { document.getElementById(id).style.outline = ok ? '' : '2px solid var(--flag-red)'; });
+  required.forEach(([id, , ok]) => document.getElementById(id).classList.toggle('field-error', !ok));
   const missing = required.filter(r => !r[2]);
   if (missing.length) {
-    status.textContent = '未入力の必須項目があります（赤枠の欄）：' + missing.map(r => r[1]).join('、');
+    setSendMessage('error', '⚠ まだ送信できていません。次の項目を入力してください。（押すとその欄へ移動します）');
+    missing.forEach(([id, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = '▲ ' + label;
+      b.onclick = () => jumpTo(id);
+      document.getElementById('send-status').appendChild(b);
+    });
     return;
   }
   generateSummary(); // 最新の回答で作り直す
-  const client = document.getElementById('meta-client').value.trim();
+  const client = val('meta-client');
   const text = document.getElementById('summary-body').innerText + '\n\n' + officeNotes;
-  btn.disabled = true;
-  status.textContent = '送信中…';
+  setSendState('sending');
   try {
     const res = await fetch(SEND_URL, { method: 'POST', body: JSON.stringify({ client, text }) });
     const data = await res.json();
     if (!data.ok) throw new Error('send failed');
-    status.textContent = '送信しました。';
+    setSendState('sent');
   } catch (e) {
-    status.textContent = '送信を確認できませんでした。お手数ですが事務所へご連絡ください。';
-    btn.disabled = false;
+    setSendState('ready');
+    setSendMessage('error', '⚠ 送信を確認できませんでした。お手数ですが事務所へご連絡ください。');
   }
 }
+
+// 入力したら赤い表示を消す
+document.addEventListener('input', e => {
+  e.target.classList.remove('field-error');
+  if (e.target.id === 'contact-mail') document.getElementById('contact-tel').classList.remove('field-error');
+});
 
 // ══════════════════════════════
 // RESET
@@ -1469,13 +1523,12 @@ function resetAll() {
     document.getElementById(q)?.classList.add('hidden');
   });
   document.getElementById('summary-panel').classList.remove('visible');
-  document.getElementById('btn-send').disabled = false;
-  document.getElementById('send-status').textContent = '';
+  setSendState('ready');
   document.getElementById('memo-main').value = '';
   ['meta-client','contact-tel','contact-mail','addr-input','chiban-input','kaoku-input','legal-check'].forEach(id => {
     const el = document.getElementById(id);
     if (el.type !== 'checkbox') el.value = '';
-    el.style.outline = '';
+    el.classList.remove('field-error');
   });
   document.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = false);
   updateProgress();
